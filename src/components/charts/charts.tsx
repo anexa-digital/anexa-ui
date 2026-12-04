@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { t } from "../../i18n";
 import { formatDecimal } from "../../lib/format";
 import { extentWithZero, linear, niceTicks, shares, toNumber, waterfall } from "./scale";
+import { timeSeriesShape, type TimeSeriesKind } from "./time-series";
 
 // The simulation charts, drawn in SVG with the theme's tokens (index.css) so dark mode and print work.
 // Thin marks with rounded-[var(--radius-sm)] ends at the data, a hairline grid, labels in ink (never in the series colour), a tooltip on
@@ -572,6 +573,111 @@ export function Trail({ points, target, valueLabel, metricLabel }: { points: { v
           {t("charts.iteration")}
         </text>
       </svg>
+      </div>
+      <Tooltip tip={tip} />
+    </Figure>
+  );
+}
+
+const SERIES_COLOR = ["var(--series-1)", "var(--series-2)", "var(--series-base)"] as const;
+
+export type TimeSeriesPoint = {
+  /** The moment, as it reads under the axis («3 dic», «Sem 49»). */
+  label: string;
+  /** One value per series, in the order of `series`; `null` is a moment without a value. */
+  values: readonly (number | null)[];
+  /** The same values as a person reads them, unit included; they go to the tooltip and the table. */
+  texts: readonly string[];
+};
+
+/**
+ * One to three series over ordered moments: a line each, or bars side by side. `points` are the moments in order and
+ * every one keeps its place, so a day without data is a gap and not a jump. `pointLabel` heads the first column of the
+ * table («Día»). The scale starts at zero. With no moments it shows `empty`.
+ */
+export function TimeSeries({
+  title,
+  series,
+  points,
+  pointLabel,
+  kind = "line",
+  height = 200,
+  empty,
+  tickText = (value) => value.toLocaleString("es-CO"),
+}: {
+  title: string;
+  series: readonly string[];
+  points: readonly TimeSeriesPoint[];
+  pointLabel: string;
+  kind?: TimeSeriesKind;
+  height?: number;
+  empty?: string;
+  tickText?: (value: number) => string;
+}) {
+  const { tip, show, hide } = useTip();
+  const [box, width] = useWidth();
+  const pad = { top: 12, right: 8, bottom: 26, left: 48 };
+  const shape = timeSeriesShape(
+    points.map((point) => point.values),
+    series.length,
+    width,
+    height,
+    pad,
+    kind,
+  );
+  const color = (index: number) => SERIES_COLOR[index % SERIES_COLOR.length] ?? "var(--series-1)";
+  const lines = (point: TimeSeriesPoint) => [point.label, ...series.map((label, index) => (series.length > 1 ? `${label}: ${point.texts[index] ?? "—"}` : (point.texts[index] ?? "—")))];
+  return (
+    <Figure
+      title={title}
+      legend={series.map((label, index) => ({ label, color: color(index) }))}
+      table={points.length ? <DataTable head={[pointLabel, ...series]} rows={points.map((point) => [point.label, ...series.map((_, index) => point.texts[index] ?? "—")])} /> : undefined}
+    >
+      <div ref={box}>
+        <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} className="block max-w-full" role="img" aria-label={title}>
+          {shape.ticks.map((tick) => (
+            <g key={tick.value}>
+              <line x1={pad.left} x2={width - pad.right} y1={tick.y} y2={tick.y} stroke={tick.value === 0 ? "var(--line-strong)" : "var(--grid)"} />
+              <text x={pad.left - 6} y={tick.y} dy="0.32em" textAnchor="end" fontSize="10" fill="var(--muted)">
+                {tickText(tick.value)}
+              </text>
+            </g>
+          ))}
+          {shape.labelled.map((index) => (
+            <text key={index} x={shape.slots[index]?.center} y={height - pad.bottom + 14} textAnchor="middle" fontSize="10" fill="var(--muted)">
+              {points[index]?.label}
+            </text>
+          ))}
+          {!points.length && empty && (
+            <text x={(pad.left + width - pad.right) / 2} y={(pad.top + height - pad.bottom) / 2} textAnchor="middle" fontSize="12" fill="var(--muted)">
+              {empty}
+            </text>
+          )}
+          {shape.bars.map((bars, index) => bars.map((bar) => <rect key={`${index}-${bar.index}`} className="chart-bar" x={bar.x} y={bar.y} width={bar.width} height={Math.max(1, bar.height)} rx={2} fill={color(index)} />))}
+          {shape.lines.map((paths, index) => paths.map((path, run) => <path key={`${index}-${run}`} d={path} fill="none" stroke={color(index)} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />))}
+          {shape.dots.map((dots, index) => dots.map((dot) => <circle key={`${index}-${dot.x}`} cx={dot.x} cy={dot.y} r={2.5} fill={color(index)} />))}
+          {points.map((point, index) => {
+            const slot = shape.slots[index];
+            if (!slot) return null;
+            const text = lines(point);
+            return (
+              <rect
+                key={index}
+                x={slot.x}
+                y={pad.top}
+                width={slot.width}
+                height={height - pad.top - pad.bottom}
+                fill="transparent"
+                tabIndex={0}
+                aria-label={text.join(". ")}
+                onMouseMove={(event) => show(event, text)}
+                onFocus={(event) => show(event, text)}
+                onMouseLeave={hide}
+                onBlur={hide}
+              />
+            );
+          })}
+        </svg>
       </div>
       <Tooltip tip={tip} />
     </Figure>

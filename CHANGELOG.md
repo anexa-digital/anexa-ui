@@ -1,5 +1,19 @@
 # Cambios
 
+## v0.14.0 — 2026-12-04
+
+Una gráfica para lo que cambia con los días. Nada cambia en lo existente (`docs/ADOPCION.md` §De 0.13 a 0.14).
+
+- **`TimeSeries`** (en `@anexa/ui/charts`): de una a tres series sobre momentos en orden (días, semanas, meses), como
+  líneas o como barras lado a lado (`kind="bars"`). `points` son los momentos, cada uno con su `label`, sus `values`
+  (uno por serie; `null` es un momento sin dato: conserva su lugar, corta la línea y no dibuja barra) y sus `texts`,
+  la cifra como la lee una persona, con su unidad: van al tooltip y a la tabla. `series` nombra cada serie y
+  `pointLabel` encabeza la primera columna de la tabla («Día»). La escala siempre incluye el cero y crece a marcas
+  redondas; bajo el eje solo se escriben las etiquetas que caben. Como las demás gráficas: tooltip con el ratón y con
+  el foco, leyenda cuando hay más de una serie y los mismos datos como tabla. Sin momentos muestra `empty`.
+  `timeSeriesShape` es la geometría sin interfaz.
+- El playground la tiene en «Paneles».
+
 ## v0.13.0 — 2026-12-04
 
 Un semáforo para la lectura que alguien espera de lejos. Nada cambia en lo existente (`docs/ADOPCION.md` §De 0.12 a

@@ -2,3 +2,4 @@
 export * from "./components/charts/charts";
 export * from "./components/charts/scale";
 export * from "./components/charts/sparkline";
+export * from "./components/charts/time-series";

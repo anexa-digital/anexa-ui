@@ -189,3 +189,11 @@ Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
 - **Una lectura que se espera de lejos** (una báscula antes de capturar): `<LiveReadout signal … />` pinta el panel
   como un semáforo. Úsalo donde la persona decide con el color si ya puede actuar; en una pantalla que solo vigila
   varias lecturas a la vez, el panel neutro distrae menos.
+
+## De 0.13 a 0.14
+
+Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
+
+- **Una cifra por día, semana o mes** (un tablero): `TimeSeries` de `@anexa/ui/charts`. La app entrega cada momento
+  del período, también los que no tienen dato (`null`), y el texto de cada cifra ya formateado con su unidad. Para la
+  tendencia dentro de una tarjeta o una celda sigue siendo `Sparkline`; para el indicador, `KpiCard`.

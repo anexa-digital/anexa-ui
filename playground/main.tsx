@@ -4,7 +4,7 @@ import type { SortingState } from "@tanstack/react-table";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 
-import { Histogram, Sparkline, StackedLights } from "../src/charts";
+import { Histogram, Sparkline, StackedLights, TimeSeries } from "../src/charts";
 import {
   ActionBar,
   AppShell,
@@ -669,6 +669,28 @@ function PanelsPage() {
           <Sparkline values={[3, 4, 6, 5, 8, 9, 8, 11, 13, 12, 15, 18]} width={160} height={40} tone="info" area last ariaLabel="Lecturas por hora del último día, en alza" />
           <Sparkline values={[20, 60, 40]} min={0} max={100} tone="neutral" ariaLabel="Tres lecturas sobre una escala de 0 a 100" />
         </div>
+      </Panel>
+      <Panel title="Series en el tiempo">
+        <TimeSeries
+          title="Toneladas por día"
+          series={["Recibido", "Despachado"]}
+          pointLabel="Día"
+          points={[
+            { label: "1 dic", values: [42.5, 12], texts: ["42,5 t", "12,0 t"] },
+            { label: "2 dic", values: [38, 18.2], texts: ["38,0 t", "18,2 t"] },
+            { label: "3 dic", values: [null, 9], texts: ["—", "9,0 t"] },
+            { label: "4 dic", values: [51.3, 22], texts: ["51,3 t", "22,0 t"] },
+            { label: "5 dic", values: [47, 15.5], texts: ["47,0 t", "15,5 t"] },
+          ]}
+        />
+        <TimeSeries
+          title="Operaciones por día"
+          series={["Operaciones"]}
+          pointLabel="Día"
+          kind="bars"
+          points={[14, 18, 9, 0, 21, 17, 12].map((count, index) => ({ label: `${index + 1} dic`, values: [count], texts: [String(count)] }))}
+        />
+        <TimeSeries title="Sin datos" series={["Operaciones"]} pointLabel="Día" points={[]} empty="Sin operaciones en el período" height={120} />
       </Panel>
       <Panel title="Vacío">
         <EmptyState title="Aún no hay simulaciones" body="Crea una línea base para empezar." action={<button type="button" className={primaryClass}>Nueva línea base</button>} />
