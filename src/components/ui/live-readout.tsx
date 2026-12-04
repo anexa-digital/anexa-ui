@@ -22,6 +22,29 @@ const STATE_COLOR: Record<ReadoutState, string> = {
   off: "text-[var(--muted)]",
 };
 
+// The traffic light of `signal`: the tone each state lights, and what the panel and the figure wear for it. The
+// classes are written out so Tailwind finds them. An instrument that is off has no light.
+type SignalTone = "ok" | "warn" | "bad";
+
+const SIGNAL_TONE: Partial<Record<ReadoutState, SignalTone>> = {
+  stable: "ok",
+  moving: "warn",
+  "no-signal": "bad",
+  "out-of-range": "bad",
+};
+
+const SIGNAL_PANEL: Record<SignalTone, string> = {
+  ok: "border-[var(--ok)] bg-[var(--ok-soft)]",
+  warn: "border-[var(--warn)] bg-[var(--warn-soft)]",
+  bad: "border-[var(--bad)] bg-[var(--bad-soft)]",
+};
+
+const SIGNAL_FIGURE: Record<SignalTone, string> = {
+  ok: "text-[var(--ok)]",
+  warn: "text-[var(--warn)]",
+  bad: "text-[var(--bad)]",
+};
+
 const SIZE = {
   md: { figure: "text-4xl", unit: "text-lg", pad: "p-3" },
   lg: { figure: "text-6xl", unit: "text-2xl", pad: "p-4" },
@@ -46,6 +69,7 @@ export function LiveReadout({
   unit = "",
   state,
   size = "lg",
+  signal = false,
   hint,
   children,
   className = "",
@@ -56,6 +80,11 @@ export function LiveReadout({
   unit?: string;
   state: ReadoutState;
   size?: keyof typeof SIZE;
+  /**
+   * Paints the whole panel like a traffic light, for a reading someone waits on from a distance: green at rest,
+   * amber while it moves, red without a value. The state is still said in words.
+   */
+  signal?: boolean;
   /** A short line under the state: who controls the instrument, why it is off. */
   hint?: ReactNode;
   /** Actions beside the reading (take control, capture). */
@@ -64,6 +93,8 @@ export function LiveReadout({
 }) {
   const sizes = SIZE[size];
   const shown = state === "stable" || state === "moving" ? value : null;
+  const tone = signal ? SIGNAL_TONE[state] : undefined;
+  const figure = tone ? SIGNAL_FIGURE[tone] : state === "moving" ? "text-[var(--muted)]" : "text-[var(--ink)]";
   const announcement = readoutAnnouncement(state, value, unit);
   // Spoken once the value has held for a moment: a brief rest between two movements is not worth a sentence.
   const [spoken, setSpoken] = useState("");
@@ -78,7 +109,8 @@ export function LiveReadout({
     <section
       aria-label={label}
       data-state={state}
-      className={`flex flex-col gap-2 rounded-[var(--radius-md)] border border-[var(--line-strong)] bg-[var(--surface)] ${sizes.pad} ${className}`}
+      data-signal={tone}
+      className={`flex flex-col gap-2 rounded-[var(--radius-md)] border transition-colors ${tone ? SIGNAL_PANEL[tone] : "border-[var(--line-strong)] bg-[var(--surface)]"} ${sizes.pad} ${className}`}
     >
       <div className="flex items-center justify-between gap-3">
         <span className="label">{label}</span>
@@ -88,7 +120,7 @@ export function LiveReadout({
         </span>
       </div>
       <div className="flex items-end justify-between gap-4">
-        <p aria-hidden className={`num flex min-w-0 items-baseline gap-2 font-semibold leading-none ${state === "moving" ? "text-[var(--muted)]" : "text-[var(--ink)]"}`}>
+        <p aria-hidden className={`num flex min-w-0 items-baseline gap-2 font-semibold leading-none ${figure}`}>
           <span data-readout-value className={`${sizes.figure} truncate`}>
             {shown ?? "— — —"}
           </span>

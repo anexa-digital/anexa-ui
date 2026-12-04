@@ -734,7 +734,7 @@ function StationPage() {
     <div className="flex h-full flex-col gap-3">
       <PageHeader title={t("pg.station")} subtitle="LiveReadout · ShortcutBar · LineEntryGrid · DocumentPreview · ConnectionStatus · DeviceStatus" />
       <div className="grid gap-3 lg:grid-cols-2">
-        <LiveReadout label="Báscula 1" value={formatNumber(reading)} unit="kg" state={state} size="xl" hint="La controlas tú">
+        <LiveReadout label="Báscula 1" value={formatNumber(reading)} unit="kg" state={state} size="xl" signal hint="La controlas tú">
           <button type="button" className={buttonClass} onClick={moving}>
             Mover
           </button>

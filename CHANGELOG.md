@@ -1,5 +1,16 @@
 # Cambios
 
+## v0.13.0 — 2026-12-04
+
+Un semáforo para la lectura que alguien espera de lejos. Nada cambia en lo existente (`docs/ADOPCION.md` §De 0.12 a
+0.13).
+
+- **`LiveReadout` con `signal`**: pinta todo el panel según el estado, no solo la etiqueta. Verde en reposo
+  (`stable`), ámbar mientras se mueve (`moving`), rojo sin valor (`no-signal`, `out-of-range`); un instrumento
+  apagado (`off`) no enciende nada. El borde toma el tono, el fondo su versión suave y la cifra el color de la luz.
+  El estado se sigue diciendo con su palabra y su punto: el color nunca es la única señal. Sin `signal` el panel se
+  dibuja igual que antes. El panel expone `data-signal` (`ok`, `warn`, `bad`) para una prueba de navegador.
+
 ## v0.12.0 — 2026-11-26
 
 Tres componentes para pantallas que vigilan muchas cosas a la vez (un tablero de equipos, sedes o servicios). Nada

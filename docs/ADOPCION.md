@@ -6,7 +6,7 @@ se reimplementa. Lo que falte se agrega aquí, se publica un tag y cada app sube
 ## 0. Instalación y acceso
 
 ```json
-"@anexa/ui": "github:anexa-digital/anexa-ui#v0.12.0"
+"@anexa/ui": "github:anexa-digital/anexa-ui#v0.13.0"
 ```
 
 Bun descarga el tarball del tag por la API de GitHub; no hace falta `git` ni llaves. El `bun.lock`
@@ -181,3 +181,11 @@ Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
 - **Listas anidadas a mano** (una jerarquía con sangrías y botones para abrir): pasan a `TreeView`.
 - **Tendencias en una celda o una tarjeta**: `Sparkline` de `@anexa/ui/charts`, siempre con `ariaLabel` y con la
   cifra al lado como texto.
+
+## De 0.12 a 0.13
+
+Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
+
+- **Una lectura que se espera de lejos** (una báscula antes de capturar): `<LiveReadout signal … />` pinta el panel
+  como un semáforo. Úsalo donde la persona decide con el color si ya puede actuar; en una pantalla que solo vigila
+  varias lecturas a la vez, el panel neutro distrae menos.
