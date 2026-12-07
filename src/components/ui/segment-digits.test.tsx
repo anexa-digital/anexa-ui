@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { SegmentDigits, segmentsOf } from "./segment-digits";
+import { SegmentDigits, drawable, segmentsOf } from "./segment-digits";
 
 const count = (html: string, needle: string) => html.split(needle).length - 1;
 
@@ -17,6 +17,15 @@ describe("segmentsOf", () => {
     expect(segmentsOf("-")).toBe("g");
     expect(segmentsOf(" ")).toBe("");
     expect(segmentsOf("k")).toBe("");
+  });
+});
+
+describe("drawable", () => {
+  test("figures, signs, separators and spaces can be drawn; a word cannot", () => {
+    expect(drawable("-12.480,50")).toBe(true);
+    expect(drawable("1 234")).toBe(true);
+    expect(drawable("Err")).toBe(false);
+    expect(drawable("12 kg")).toBe(false);
   });
 });
 
@@ -49,5 +58,15 @@ describe("SegmentDigits", () => {
     const silent = renderToStaticMarkup(<SegmentDigits value="12,5" aria-hidden />);
     expect(silent).toContain('aria-hidden="true"');
     expect(silent).not.toContain("role=");
+  });
+
+  test("with the decimal mark named, grouping points and spaces are air", () => {
+    const html = renderToStaticMarkup(<SegmentDigits value="1.234.567,8" decimal="," />);
+    expect(count(html, "data-group")).toBe(2);
+    expect(count(html, "data-separator")).toBe(1);
+    expect(count(html, "data-digit")).toBe(8);
+    const english = renderToStaticMarkup(<SegmentDigits value="1,234.5" decimal="." />);
+    expect(english).toContain('data-separator="."');
+    expect(count(english, "data-group")).toBe(1);
   });
 });

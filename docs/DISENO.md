@@ -18,15 +18,15 @@ pestañas segmentadas y hoja inferior de aprobación). El método para construir
 
 El skin **Counter** no viene del artboard: se agregó en v0.15 para puestos de pesaje. Su plan:
 
-- **Colores** (oscuro, su modo): paper #0F4A31 · surface #0C3F2A · ink #F4F6EF · muted #A9C7B4 · accent #F5C531 ·
-  accent-2 #9FE8C0. Claro: paper #F1EEE3 · surface #FBF9F2 · ink #16201A · accent #17633F.
-- **Tipografía**: Barlow Condensed en títulos y cifras (500–700), IBM Plex Sans 13 px en lo demás; etiquetas
-  versalitas 10.5 px .1em.
+- **Colores** (oscuro, su modo): paper #1B1A17 · surface #24231F · ink #F2EFE6 · muted #A8A294 · accent #F5C531 ·
+  accent-2 #7CC4FF. Claro: paper #EFECE4 · surface #F9F7F1 · ink #1C1B17 · accent #15181A con texto #F5C531.
+- **Tipografía**: Barlow Condensed en títulos y cifras (500–700), IBM Plex Sans 14 px en lo demás (la condensada
+  necesita el cuerpo un punto más alto); etiquetas versalitas 11 px .1em.
 - **Forma**: radios 5/9/14 px, divisores a trazos (la línea de corte de un recibo), teclas visibles, menú superior.
-- **Principios**: la pantalla es el mostrador y los aparatos están sobre él; el aparato conserva sus colores en
-  cualquier skin (`--lcd-*`); el papel es blanco siempre.
+- **Principios**: la pantalla es el mostrador y se queda callada; los aparatos están sobre él y conservan sus
+  colores en cualquier skin (`--lcd-*`, `--device`); el papel es blanco siempre (`--sheet`).
 - **Lo memorable**: el panel LCD de siete segmentos (`LiveReadout display="lcd"`). Todo lo demás se queda quieto:
-  sin texturas de fieltro ni degradados, el amarillo solo en la acción principal y en la luz de aviso.
+  el amarillo solo en la acción principal; verde, naranja y rojo solo dicen estados.
 
 Lo que el artboard **no** fija y decidimos (anotado para que no parezca default): las flechas de orden siempre
 visibles (el artboard no las dibuja; la productividad las pide); el menú de encabezado y el arrastre de columnas;
@@ -69,6 +69,15 @@ borrados baratos; el formato de fecha `YYYY-MM-DD` por defecto; el enlace de reg
 
 ## Intentos (lo probado y descartado)
 
+- 2026-12-07 · Counter en verde fieltro con amarillo (la primera versión): descartado tras la crítica; el amarillo
+  de la acción era el mismo del aviso, el verde de «estable» se perdía sobre el fondo verde y el conjunto se leía
+  como mesa de juego. Queda grafito neutro, con el color reservado a los estados.
+- 2026-12-07 · Punto de miles dibujado en el LCD: descartado; en un panel de báscula el punto es el decimal. Los
+  miles van como aire (`decimal`).
+- 2026-12-07 · Borde troquelado al pie de la hoja de `DocumentPreview paper`: descartado; el documento se desplaza
+  dentro de la hoja y el corte quedaba fijo a media línea. La hoja sale del marco por abajo.
+- 2026-12-07 · El estado del LCD solo en el bisel, y la unidad pequeña en la esquina del cristal: descartados; de
+  lejos «estable» y «en movimiento» se distinguían solo por el tinte, y la unidad no se leía.
 - 2026-11-07 · Registro de atajos propio con scopes: descartado por TanStack Hotkeys (beta), que trae scopes
   exclusivos, registro legible y rebinding; el kit lo envuelve para conservar su gramática (`mod+k`, `g q`).
 - 2026-11-07 · Lookup como `<select>` con buscador al lado (EntryPicker de Omnipax): descartado; el combobox con

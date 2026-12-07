@@ -68,14 +68,43 @@ describe("LiveReadout", () => {
     expect(lcd("off")).not.toContain("data-signal");
   });
 
-  test("without a value the lcd shows dashes, never a stale figure", () => {
+  test("without a value the lcd never shows a stale figure, and each reason has its own drawing", () => {
+    const cells = (html: string, char: string) => html.split(`data-digit="${char}"`).length - 1;
     for (const state of ["no-signal", "out-of-range", "off"] as const) {
-      const html = lcd(state);
-      expect(html).not.toContain('data-digit="1"');
-      expect(html.split('data-digit="-"').length - 1).toBe(3);
-      expect(html).toContain("— — —");
+      expect(lcd(state)).not.toContain('data-digit="1"');
+      expect(lcd(state)).toContain("— — —");
     }
+    expect(cells(lcd("no-signal"), "-")).toBe(3);
+    expect(cells(lcd("out-of-range"), "‾")).toBe(5);
+    expect(lcd("off")).not.toContain("data-lit");
     expect(lcd("stable", null)).toContain("— — —");
+  });
+
+  test("with the decimal mark known, thousands are air and only the decimal is a point", () => {
+    const html = renderToStaticMarkup(<LiveReadout display="lcd" decimal="," label="Báscula 1" value="12.480,50" unit="kg" state="stable" />);
+    expect(html.split("data-group").length - 1).toBe(1);
+    expect(html.split("data-separator").length - 1).toBe(1);
+    expect(html).toContain('data-separator=","');
+    expect(html.split("data-digit").length - 1).toBe(7);
+    expect(html).toContain('<span class="sr-only">12.480,50</span>');
+  });
+
+  test("while it moves the lcd figure dims: the state is not the colour of the glass alone", () => {
+    expect(lcd("moving")).toMatch(/opacity-55[^>]*style="font-size/);
+    expect(lcd("stable")).not.toContain("opacity-55");
+  });
+
+  test("the unit stands beside the lcd figure as written, outside the figure's text", () => {
+    const html = renderToStaticMarkup(<LiveReadout display="lcd" label="Tanque" value="250" unit="mL" state="stable" />);
+    expect(html).toMatch(/<\/svg><\/span><\/span><span[^>]*>mL<\/span>/);
+    expect(html).not.toMatch(/uppercase[^>]*>mL/);
+    expect(lcd("no-signal")).not.toContain(">kg<");
+  });
+
+  test("a text the segments cannot draw is written, never left as blank cells", () => {
+    const html = renderToStaticMarkup(<LiveReadout display="lcd" label="Báscula 1" value="Err 12" unit="kg" state="stable" />);
+    expect(html).not.toContain("data-digit");
+    expect(html).toContain(">Err 12</span>");
   });
 
   test("the lcd figure shrinks to its glass instead of losing its leading digits", () => {

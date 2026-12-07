@@ -38,7 +38,17 @@ const LIT: Record<string, string> = {
   "-": "g",
   "−": "g",
   "—": "g",
+  // What an instrument shows beyond its range: a bar along the top of every cell.
+  "‾": "a",
 };
+
+const SEPARATORS = [".", ","];
+const BLANKS = [" ", " ", " "];
+
+/** Whether seven segments can draw every character of a text: figures, a sign, points, commas and spaces. */
+export function drawable(value: string): boolean {
+  return Array.from(value).every((char) => char in LIT || SEPARATORS.includes(char) || BLANKS.includes(char));
+}
 
 /** The segments a character lights; none for a blank or for what seven segments cannot draw. */
 export function segmentsOf(char: string): string {
@@ -62,6 +72,12 @@ function Digit({ char, ghost }: { char: string; ghost: boolean }) {
   );
 }
 
+// Thousands are set apart by air, never by a mark: on an instrument a point is a decimal point, and a grouping
+// point beside it would turn twelve thousand into twelve.
+function Group() {
+  return <span data-group style={{ width: "0.16em" }} />;
+}
+
 // A point or a comma sits between two digits in a narrow cell of its own, as on a panel.
 function Separator({ char }: { char: string }) {
   return (
@@ -74,12 +90,21 @@ function Separator({ char }: { char: string }) {
 
 export function SegmentDigits({
   value,
+  decimal,
   ghost = true,
   className = "",
   "aria-hidden": hidden,
 }: {
-  /** Already formatted: digits, a sign, points and commas. Any other character leaves its cell blank. */
+  /**
+   * Already formatted: digits, a sign, points, commas and spaces. Any other character leaves its cell blank: ask
+   * `drawable` first when the text may carry one.
+   */
   value: string;
+  /**
+   * The decimal mark of the format. With it, the other separator and the spaces between digits are grouping and
+   * are drawn as air; without it, every point and comma is drawn as written.
+   */
+  decimal?: "," | ".";
   /** Shows the unlit segments behind the figure. */
   ghost?: boolean;
   className?: string;
@@ -89,9 +114,11 @@ export function SegmentDigits({
   const name = hidden ? { "aria-hidden": true } : { role: "img", "aria-label": value };
   return (
     <span {...name} className={`inline-flex items-end gap-[0.12em] overflow-visible leading-none ${className}`}>
-      {Array.from(value, (char, at) =>
-        char === "." || char === "," ? <Separator key={at} char={char} /> : <Digit key={at} char={char} ghost={ghost} />,
-      )}
+      {Array.from(value, (char, at) => {
+        if (decimal && char !== decimal && (SEPARATORS.includes(char) || BLANKS.includes(char))) return <Group key={at} />;
+        if (SEPARATORS.includes(char)) return <Separator key={at} char={char} />;
+        return <Digit key={at} char={char} ghost={ghost} />;
+      })}
     </span>
   );
 }

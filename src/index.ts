@@ -19,7 +19,7 @@ export { ConnectionStatus, DeviceStatus, linkStateOf, type DeviceState, type Lin
 export { DocumentPreview, PrintBadge, type PrintState } from "./components/ui/document-preview";
 export { LineEntryGrid, type EntryColumn, type EntryDraft, type EntryOption } from "./components/ui/line-entry-grid";
 export { LiveReadout, readoutAnnouncement, type ReadoutState } from "./components/ui/live-readout";
-export { SegmentDigits, segmentsOf } from "./components/ui/segment-digits";
+export { SegmentDigits, drawable, segmentsOf } from "./components/ui/segment-digits";
 export { ShortcutBar, type BarAction } from "./components/ui/shortcut-bar";
 export { nextCell, type Cell, type Move } from "./lib/cell-nav";
 export { Dialog } from "./components/ui/dialog";

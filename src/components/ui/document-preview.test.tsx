@@ -30,4 +30,10 @@ describe("DocumentPreview", () => {
     expect(draw(false, "failed")).toContain("No se imprimió");
     expect(draw(true, "failed")).toContain("No se imprimió");
   });
+
+  test("the sheet is as wide as its paper: a page by default, the roll of a receipt printer when asked", () => {
+    expect(draw(true)).toContain("max-w-[var(--sheet-page)]");
+    const receipt = renderToStaticMarkup(<DocumentPreview title="Tiquete" src="/t.pdf" paper sheet="receipt" />);
+    expect(receipt).toContain("max-w-[var(--sheet-receipt)]");
+  });
 });

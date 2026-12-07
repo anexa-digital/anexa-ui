@@ -18,6 +18,8 @@ const PRINT_KEY: Record<PrintState, string> = {
   none: "print.none",
 };
 
+const SHEET_WIDTH = { page: "max-w-[var(--sheet-page)]", receipt: "max-w-[var(--sheet-receipt)]" };
+
 /** The printing of a document in a word: waiting for the printer, printed, failed. */
 export function PrintBadge({ state, label }: { state: PrintState; label?: string }) {
   return (
@@ -34,6 +36,7 @@ export function DocumentPreview({
   printDetail,
   actions,
   paper = false,
+  sheet = "page",
   className = "",
 }: {
   title: string;
@@ -49,6 +52,8 @@ export function DocumentPreview({
    * to hand over. Without it the document fills the frame.
    */
   paper?: boolean;
+  /** The paper of the sheet: a full page (letter, A4) or the narrow roll of a receipt printer. */
+  sheet?: "page" | "receipt";
   className?: string;
 }) {
   return (
@@ -60,18 +65,18 @@ export function DocumentPreview({
         {actions}
       </header>
       {paper ? (
-        <div className="doc-desk flex min-h-0 flex-1 flex-col px-4 pt-3 sm:px-8">
-          <div aria-hidden className="doc-slot relative z-10 -mx-2 shrink-0" />
-          {/* The sheet starts under the slot; it moves only while the printer works on it. */}
-          <div className="-mt-1 flex min-h-0 flex-1 flex-col overflow-hidden pb-3">
-            <div className={`doc-sheet flex min-h-0 flex-1 flex-col ${print === "printing" ? "paper-feed" : ""}`}>
-              <iframe title={title} src={src} className="min-h-0 w-full flex-1 bg-white" />
+        <div className="doc-desk flex min-h-0 flex-1 flex-col items-center overflow-hidden px-4 pt-3 sm:px-8">
+          <div className={`flex min-h-0 w-full flex-1 flex-col ${SHEET_WIDTH[sheet]}`}>
+            <div aria-hidden className="doc-slot relative z-10 -mx-3 shrink-0" />
+            {/* The sheet starts under the slot; it moves only while the printer works on it. */}
+            <div className={`doc-sheet -mt-1 flex min-h-0 flex-1 flex-col ${print === "printing" ? "paper-feed" : ""}`}>
+              <iframe title={title} src={src} className="min-h-0 w-full flex-1 bg-[var(--sheet)]" />
             </div>
           </div>
         </div>
       ) : (
         // Paper is white in every skin: the frame keeps its own ground.
-        <iframe title={title} src={src} className="min-h-0 w-full flex-1 bg-white" />
+        <iframe title={title} src={src} className="min-h-0 w-full flex-1 bg-[var(--sheet)]" />
       )}
     </section>
   );

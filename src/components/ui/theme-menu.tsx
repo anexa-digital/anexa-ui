@@ -11,7 +11,7 @@ const SWATCH: Record<Skin, [string, string, string, string]> = {
   terminal: ["#0b0c0b", "#121412", "#f5b341", "#5fe38a"],
   studio: ["#f3f5f6", "#ffffff", "#0e7490", "#e85d3a"],
   blueprint: ["#eef3f8", "#ffffff", "#0b63c7", "#0891b2"],
-  counter: ["#0f4a31", "#0c3f2a", "#f5c531", "#9fe8c0"],
+  counter: ["#1b1a17", "#24231f", "#f5c531", "#7cc4ff"],
   classic: ["#f3f3f9", "#ffffff", "#4d7c0f", "#4f46e5"],
 };
 

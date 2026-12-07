@@ -164,7 +164,7 @@ export const esCO = {
   "theme.skinHint.terminal": "Mono, bordes de línea, teclas visibles",
   "theme.skinHint.studio": "Suave, radios amplios, barra lateral",
   "theme.skinHint.blueprint": "Plano técnico, cuadrícula y sellos",
-  "theme.skinHint.counter": "Mostrador: verde, amarillo y cifras condensadas",
+  "theme.skinHint.counter": "Mostrador: grafito, amarillo de señal y cifras condensadas",
   "theme.skinHint.classic": "El look de siempre",
   "theme.densityTitle": "Densidad",
   "theme.density.compact": "Compacta",

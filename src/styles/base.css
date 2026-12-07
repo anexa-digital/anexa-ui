@@ -74,6 +74,7 @@
   --grid: light-dark(#e6e6f2, #25283f);
   --axis: light-dark(#b9bad3, #3d4166);
   /* An instrument's panel (LiveReadout display="lcd"): a device keeps its own colours in every skin and mode. */
+  --device: #15181a;
   --lcd-bezel: #15181a;
   --lcd-on-bezel: #e6eae1;
   --lcd-glass: #c8d2b6;
@@ -82,8 +83,11 @@
   --lcd-ok: #5fe38a;
   --lcd-warn: #f5b341;
   --lcd-bad: #ff7b72;
-  /* The desk a printed document lies on (DocumentPreview paper). */
+  /* The desk a printed document lies on, and the sheet itself: paper is white in every skin and mode. */
   --desk: color-mix(in srgb, var(--ink) 14%, var(--paper));
+  --sheet: #ffffff;
+  --sheet-page: 52rem;
+  --sheet-receipt: 22rem;
   font-family: var(--font-ui);
   font-size: var(--font-size);
   font-weight: var(--font-weight);
@@ -282,33 +286,27 @@
     background: color-mix(in srgb, var(--lcd-warn) 40%, var(--lcd-glass));
   }
   [data-signal="bad"] > .lcd .lcd-glass {
-    background: color-mix(in srgb, var(--lcd-bad) 40%, var(--lcd-glass));
+    background: color-mix(in srgb, var(--lcd-bad) 62%, var(--lcd-glass));
   }
   [data-state="off"] > .lcd .lcd-glass {
     background: color-mix(in srgb, var(--lcd-bezel) 45%, var(--lcd-glass));
   }
 
-  /* A printed document on a desk (DocumentPreview paper): the printer's slot, the sheet coming out of it and the
-     edge the cutter leaves. The sheet is white in every skin, as paper is. */
+  /* A printed document on a desk (DocumentPreview paper): the printer's slot and the sheet coming out of it, as
+     wide as its paper and no wider. The sheet runs off the bottom of the desk: the document scrolls inside it, so
+     its end is not the frame's to draw. */
   .doc-desk {
     background: var(--desk);
   }
   .doc-slot {
     height: 10px;
     border-radius: var(--radius-pill);
-    background: var(--lcd-bezel);
+    background: var(--device);
     box-shadow: 0 2px 4px rgb(0 0 0 / 0.35);
   }
   .doc-sheet {
-    background: #ffffff;
-    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.28));
-    padding-bottom: 7px;
-    -webkit-mask:
-      linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
-      radial-gradient(circle at 50% 0, #000 5px, transparent 5.5px) bottom left / 12px 6px repeat-x;
-    mask:
-      linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
-      radial-gradient(circle at 50% 0, #000 5px, transparent 5.5px) bottom left / 12px 6px repeat-x;
+    background: var(--sheet);
+    box-shadow: 0 8px 18px rgb(0 0 0 / 0.3);
   }
 
   /* A key on the keyboard, as a hint next to an action. Terminal draws it as [key] through its own tokens. */

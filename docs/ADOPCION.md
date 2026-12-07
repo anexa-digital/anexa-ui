@@ -194,9 +194,12 @@ Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
 
 Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
 
-- **La lectura de un instrumento como panel**: `display="lcd"` en `LiveReadout`. Los atributos `data-state`,
-  `data-signal` y `data-readout-value` siguen ahí y el texto de la cifra también, así que las pruebas no cambian.
-- **Un tiquete o un recibo como hoja impresa**: `paper` en `DocumentPreview`. Si el documento es un PDF, conviene
+- **La lectura de un instrumento como panel**: `display="lcd"` en `LiveReadout`, con `decimal` igual a la marca
+  decimal del formato de la app (`","` en es-CO): los miles se dibujan como aire y el punto queda para el decimal.
+  Los atributos `data-state`, `data-signal` y `data-readout-value` siguen ahí y el texto de la cifra también, así
+  que las pruebas no cambian.
+- **Un tiquete o un recibo como hoja impresa**: `paper` en `DocumentPreview` (`sheet="receipt"` si sale de una
+  impresora de rollo). Si el documento es un PDF, conviene
   pedirle al visor del navegador que no dibuje su barra (`#toolbar=0&navpanes=0&view=FitH` al final de la dirección).
 - **El skin `counter`**: agregar `"counter"` a la lista `skins` del script de `index.html` (paso 3 de esta guía); sin
   eso, el skin elegido no se aplica antes del primer pintado. Para que sea el de la app:

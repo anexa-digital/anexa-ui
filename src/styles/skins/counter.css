@@ -1,47 +1,48 @@
-/* Counter — the desk where a scale and a receipt printer sit: deep felt green with a signal yellow, condensed
-   display type and figures, panel lights that glow; a cream receipt in light mode. */
+/* Counter — the desk where a scale and a receipt printer sit. The desk stays quiet (warm graphite, cream in light
+   mode) so the instrument and the paper are what one sees; one signal yellow marks the action, and green, orange
+   and red belong to states alone. Condensed display type and figures, panel lights that glow in the dark. */
 :root[data-skin="counter"] {
   --font-ui: "IBM Plex Sans", system-ui, sans-serif;
   --font-display: "Barlow Condensed", "IBM Plex Sans", system-ui, sans-serif;
   --font-num: "Barlow Condensed", "IBM Plex Sans", system-ui, sans-serif;
-  --font-size: 13px;
+  --font-size: 14px;
   --radius-sm: 5px;
   --radius-md: 9px;
   --radius-lg: 14px;
   --label-case: uppercase;
   --label-tracking: 0.1em;
-  --label-size: 10.5px;
+  --label-size: 11px;
   --label-weight: 600;
   --divider-style: dashed;
-  --shadow: 0 14px 34px rgb(0 0 0 / 0.4);
-  --led-glow: 0 0 6px currentColor;
-  --ink: light-dark(#16201a, #f4f6ef);
-  --muted: light-dark(#55625a, #a9c7b4);
-  --line: light-dark(#d9d5c6, #1c6145);
-  --line-strong: light-dark(#7c8479, #5f9a7c);
-  --paper: light-dark(#f1eee3, #0f4a31);
-  --surface: light-dark(#fbf9f2, #0c3f2a);
-  --raised: light-dark(#ffffff, #13563a);
-  --field: light-dark(#ffffff, #0a3523);
-  --head: light-dark(#e9e5d6, #0a3523);
-  --row-alt: light-dark(#f6f3ea, #0d442d);
-  --row-hover: light-dark(#ecebdc, #11503a);
-  --row-active: light-dark(#e9f0c9, #3a4a12);
-  --accent: light-dark(#17633f, #f5c531);
-  --accent-soft: light-dark(#dcefe2, #3a4a12);
-  --on-accent: light-dark(#ffffff, #15181a);
-  --accent-2: light-dark(#8a5a00, #9fe8c0);
-  --ok: light-dark(#17633f, #7df0a8);
-  --ok-soft: light-dark(#dcefe2, #11563a);
-  --bad: light-dark(#b42318, #ff9d92);
-  --bad-soft: light-dark(#f9e3e0, #5a2a24);
-  --warn: light-dark(#8a5a00, #f5c531);
-  --warn-soft: light-dark(#f7ebcc, #4a4312);
-  --series-1: light-dark(#17633f, #f5c531);
-  --series-2: light-dark(#8a5a00, #9fe8c0);
-  --series-base: light-dark(#8e8a7c, #6f9c85);
-  --rise: light-dark(#17633f, #7df0a8);
-  --fall: light-dark(#b42318, #ff9d92);
-  --grid: light-dark(#e2decf, #175a3f);
-  --axis: light-dark(#a9a494, #3f7d62);
+  --shadow: 0 14px 34px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
+  --led-glow: 0 0 6px light-dark(transparent, currentColor);
+  --ink: light-dark(#1c1b17, #f2efe6);
+  --muted: light-dark(#5c584d, #a8a294);
+  --line: light-dark(#d8d3c5, #3d3a32);
+  --line-strong: light-dark(#807a6b, #857f70);
+  --paper: light-dark(#efece4, #1b1a17);
+  --surface: light-dark(#f9f7f1, #24231f);
+  --raised: light-dark(#ffffff, #2d2b26);
+  --field: light-dark(#ffffff, #161512);
+  --head: light-dark(#e6e2d6, #2b2924);
+  --row-alt: light-dark(#f4f1e9, #21201c);
+  --row-hover: light-dark(#ebe7da, #302e28);
+  --row-active: light-dark(#f3e9bd, #3d3618);
+  --accent: light-dark(#15181a, #f5c531);
+  --accent-soft: light-dark(#ece5c8, #3d3618);
+  --on-accent: light-dark(#f5c531, #15181a);
+  --accent-2: light-dark(#1f5fa8, #7cc4ff);
+  --ok: light-dark(#17633f, #6fdc9a);
+  --ok-soft: light-dark(#dcefe2, #1c3a2a);
+  --bad: light-dark(#b42318, #ff8a80);
+  --bad-soft: light-dark(#f9e3e0, #4a2320);
+  --warn: light-dark(#a8480a, #ff9f4a);
+  --warn-soft: light-dark(#f8e6d6, #43301b);
+  --series-1: light-dark(#1f5fa8, #f5c531);
+  --series-2: light-dark(#a8480a, #7cc4ff);
+  --series-base: light-dark(#8e8a7c, #7d7768);
+  --rise: light-dark(#17633f, #6fdc9a);
+  --fall: light-dark(#b42318, #ff8a80);
+  --grid: light-dark(#e2decf, #33312a);
+  --axis: light-dark(#a9a494, #5a564b);
 }

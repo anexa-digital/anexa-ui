@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { t } from "../../i18n";
-import { SegmentDigits } from "./segment-digits";
+import { SegmentDigits, drawable } from "./segment-digits";
 
 // What an instrument can be doing when its value is read (a scale, a meter, a counter): each app maps its
 // device's states onto these.
@@ -54,22 +54,32 @@ const SIZE = {
 
 // The lcd display: an instrument's own panel, a dark bezel around a glass. It keeps its colours in every skin and
 // mode (tokens --lcd-*), as a device on a desk does; the state on the bezel uses the panel's own lights.
-const LCD_STATE_COLOR: Record<ReadoutState, string> = {
+const LCD_LIGHT: Record<ReadoutState, string> = {
   stable: "text-[var(--lcd-ok)]",
   moving: "text-[var(--lcd-warn)]",
   "no-signal": "text-[var(--lcd-bad)]",
   "out-of-range": "text-[var(--lcd-bad)]",
-  off: "text-[var(--lcd-on-bezel)] opacity-60",
+  off: "text-[var(--lcd-on-bezel)] opacity-40",
 };
 
-const LCD_SIZE = { md: "2.25rem", lg: "3.75rem", xl: "6rem" };
+// The figure is read from across a desk: these are ceilings, the glass decides (see widthInEm).
+const LCD_SIZE = { md: "3rem", lg: "5rem", xl: "8rem" };
 const PLACEHOLDER = "— — —";
+// What the glass shows without a value, one drawing per reason: dashes when the signal is lost, a bar along the
+// top beyond the range, nothing but the unlit segments when the instrument is off.
+const LCD_IDLE: Partial<Record<ReadoutState, string>> = { "out-of-range": "‾‾‾‾‾", off: "     " };
+const UNIT_SCALE = 0.28;
 
-// The width of a figure in em of its own size: a digit and its gap, a narrower cell for a point or a comma. The
-// glass divides its width by this, so a long figure shrinks whole: a weight never loses its leading digits.
-function widthInEm(text: string): number {
-  let width = 0.3;
-  for (const char of text) width += char === "." || char === "," ? 0.29 : 0.68;
+// The width of a figure in em of its own size: a digit and its gap, a narrower cell for a decimal mark, a sliver
+// of air for grouping, and the unit beside it. The glass divides its width by this, so a long figure shrinks
+// whole: a weight never loses its leading digits.
+function widthInEm(text: string, decimal: string | undefined, unit: string): number {
+  let width = 0.3 + (unit ? 0.2 + unit.length * 0.62 * UNIT_SCALE : 0);
+  for (const char of text) {
+    if (char !== "." && char !== "," && char.trim() !== "") width += 0.68;
+    else if (decimal && char !== decimal) width += 0.28;
+    else width += char.trim() === "" ? 0.68 : 0.29;
+  }
   return width;
 }
 
@@ -92,6 +102,7 @@ export function LiveReadout({
   state,
   size = "lg",
   display = "plain",
+  decimal,
   signal = false,
   hint,
   children,
@@ -108,6 +119,11 @@ export function LiveReadout({
    * seven-segment digits) for a station where the reading is the screen.
    */
   display?: "plain" | "lcd";
+  /**
+   * The decimal mark of `value`, for the lcd display: the other separator is grouping and is drawn as air, because
+   * on an instrument a point is always a decimal point. Without it the figure is drawn as written.
+   */
+  decimal?: "," | ".";
   /**
    * Paints the whole panel like a traffic light, for a reading someone waits on from a distance: green at rest,
    * amber while it moves, red without a value. The state is still said in words.
@@ -140,23 +156,38 @@ export function LiveReadout({
   );
 
   if (display === "lcd") {
-    const drawn = shown ?? "---";
+    const drawn = shown ?? LCD_IDLE[state] ?? "---";
+    // A text seven segments cannot draw (a word, a symbol) is written in the figures' face instead of leaving
+    // blank cells that would read as a shorter number.
+    const segments = drawable(drawn);
+    const unitShown = shown !== null ? unit : "";
     return (
       <section aria-label={label} data-state={state} data-signal={tone} data-display="lcd" className={`flex flex-col gap-2 ${className}`}>
         <div className={`lcd flex flex-col gap-2 rounded-[var(--radius-md)] ${sizes.pad}`}>
           <div className="flex items-center justify-between gap-3">
             <span className="label">{label}</span>
-            <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium ${LCD_STATE_COLOR[state]}`}>
-              <i aria-hidden className="led" />
-              <span data-readout-state>{t(STATE_KEY[state])}</span>
-            </span>
+            <i aria-hidden className={`led ${LCD_LIGHT[state]}`} />
           </div>
-          <div className="lcd-glass relative rounded-[var(--radius-sm)] px-3 py-2">
-            {unit && shown !== null && <span className="absolute left-3 top-1.5 text-xs font-semibold uppercase tracking-wider">{unit}</span>}
+          <div className="lcd-glass flex flex-col gap-1 rounded-[var(--radius-sm)] px-3 py-2">
+            {/* The state is an annunciator on the glass, in the glass's own ink: read with the figure, in any light. */}
+            <span data-readout-state className="text-xs font-semibold uppercase tracking-wider">
+              {t(STATE_KEY[state])}
+            </span>
             <p aria-hidden className="flex justify-end [container-type:inline-size]">
-              <span data-readout-value className="inline-flex" style={{ fontSize: `min(${LCD_SIZE[size]}, ${(100 / widthInEm(drawn)).toFixed(2)}cqw)` }}>
-                <span className="sr-only">{shown ?? PLACEHOLDER}</span>
-                <SegmentDigits aria-hidden value={drawn} className="-skew-x-6" />
+              <span
+                className={`inline-flex items-end gap-[0.2em] transition-opacity ${state === "moving" ? "opacity-55" : ""}`}
+                style={{ fontSize: `min(${LCD_SIZE[size]}, ${(100 / widthInEm(drawn, shown === null ? undefined : decimal, unitShown)).toFixed(2)}cqw)` }}
+              >
+                <span data-readout-value className="inline-flex">
+                  {/* The figure as text, for tests and for copying: the segments are drawn. */}
+                  <span className="sr-only">{shown ?? PLACEHOLDER}</span>
+                  {segments ? <SegmentDigits aria-hidden value={drawn} decimal={shown === null ? undefined : decimal} className="-skew-x-6" /> : <span className="num font-semibold leading-none">{drawn}</span>}
+                </span>
+                {unitShown && (
+                  <span className="font-semibold leading-none" style={{ fontSize: `${UNIT_SCALE}em` }}>
+                    {unitShown}
+                  </span>
+                )}
               </span>
             </p>
           </div>
