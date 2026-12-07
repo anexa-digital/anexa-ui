@@ -1,6 +1,6 @@
 # @anexa/ui
 
-Kit de UI compartido de las aplicaciones de Anexa Digital: **seis skins** conmutables en vivo (color, tipografía,
+Kit de UI compartido de las aplicaciones de Anexa Digital: **siete skins** conmutables en vivo (color, tipografía,
 forma, chrome y densidad de toda la app desde un atributo de `<html>`), controles, grillas (`DataGrid` en memoria y
 `ServerGrid` paginada por el servidor), formularios sobre TanStack Form, atajos de teclado y paleta de comandos,
 shell con menú superior, rail o barra lateral, barra de estado, gráficas de simulación, diálogos, toasts y textos
@@ -58,7 +58,8 @@ const sections: NavSection[] = [
 ```
 
 - **Skins.** `data-skin` en `<html>`: `cockpit` (default, oscuro, rail), `ledger` (editorial, claro), `terminal`
-  (TUI, oscuro, teclas visibles), `studio` (suave, barra lateral), `blueprint` (plano técnico), `classic` (0.3).
+  (TUI, oscuro, teclas visibles), `studio` (suave, barra lateral), `blueprint` (plano técnico), `counter` (mostrador: báscula e
+  impresora), `classic` (0.3).
   Cada persona lo elige en el menú de tema; la app fija un default por empresa o build con
   `appDefaults({ skin, density })`. Los demás ejes: `data-theme` (dark | light | system), `data-density`
   (compact | comfortable), `data-keys` (on | off). `index.html` los aplica antes del primer pintado desde
@@ -68,7 +69,7 @@ const sections: NavSection[] = [
   navegador descarga solo las del skin activo. No se importan desde CSS: el bundler de CSS de Bun las incrustaría.
 - **Tokens.** Los componentes solo usan tokens (`--accent`, `--control-h`, `--radius-sm`, `--font-display`, …);
   ningún componente mira el skin. Un skin que necesita algo lo expresa como token en `src/styles/skins/<skin>.css`.
-  `src/theme.test.ts` comprueba el contraste de los seis en ambos modos.
+  `src/theme.test.ts` comprueba el contraste de los siete en ambos modos.
 - **Shell.** `AppShell` toma el layout del skin (`SKIN_LAYOUT`) salvo que la app pase `layout`; `sections` alimenta
   el menú, las pestañas del teléfono y la paleta de comandos; `commands` añade acciones a la paleta.
 - **Atajos.** `useShortcut("mod+s", save, { description, group })` registra mientras el componente vive; `?` lista

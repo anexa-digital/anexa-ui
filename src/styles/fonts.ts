@@ -35,6 +35,12 @@ import f28 from "./fonts/manrope-normal-200-800-latin-ext.woff2";
 import f29 from "./fonts/manrope-normal-200-800-latin.woff2";
 import f30 from "./fonts/space-grotesk-normal-300-700-latin-ext.woff2";
 import f31 from "./fonts/space-grotesk-normal-300-700-latin.woff2";
+import f32 from "./fonts/barlow-condensed-normal-500-latin-ext.woff2";
+import f33 from "./fonts/barlow-condensed-normal-500-latin.woff2";
+import f34 from "./fonts/barlow-condensed-normal-600-latin-ext.woff2";
+import f35 from "./fonts/barlow-condensed-normal-600-latin.woff2";
+import f36 from "./fonts/barlow-condensed-normal-700-latin-ext.woff2";
+import f37 from "./fonts/barlow-condensed-normal-700-latin.woff2";
 
 type Face = { family: string; style: string; weight: string; url: string; range: string };
 
@@ -71,6 +77,12 @@ export const FONT_FACES: Face[] = [
   { family: "Manrope", style: "normal", weight: "200 800", url: f29, range: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" },
   { family: "Space Grotesk", style: "normal", weight: "300 700", url: f30, range: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF" },
   { family: "Space Grotesk", style: "normal", weight: "300 700", url: f31, range: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" },
+  { family: "Barlow Condensed", style: "normal", weight: "500", url: f32, range: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" },
+  { family: "Barlow Condensed", style: "normal", weight: "500", url: f33, range: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" },
+  { family: "Barlow Condensed", style: "normal", weight: "600", url: f34, range: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" },
+  { family: "Barlow Condensed", style: "normal", weight: "600", url: f35, range: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" },
+  { family: "Barlow Condensed", style: "normal", weight: "700", url: f36, range: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" },
+  { family: "Barlow Condensed", style: "normal", weight: "700", url: f37, range: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" },
 ];
 
 const STYLE_ID = "anexa-fonts";

@@ -16,6 +16,18 @@ pestañas segmentadas y hoja inferior de aprobación). El método para construir
 | **Studio** (claro) | paper #F3F5F6 · ink #14222B · accent #0E7490 · accent-2 #E85D3A | Manrope 13 px/500, títulos 700–800 con tracking -.03em | 9–14 px, sombras leves / 28 px | barra lateral de 220 px con secciones y conteos, tarjeta de usuario abajo | las píldoras coral (conteos, deltas, badges) | sin búsqueda en la barra de la grilla (el artboard no la dibuja: la mantenemos, decisión propia) |
 | **Blueprint** (claro) | paper #EEF3F8 · ink #0F2238 · accent #0B63C7 · gridln rgb(11 99 199/.08) | Space Grotesk en títulos, IBM Plex Sans 12.5 px; etiquetas versalitas .12em | 2 px, divisores punteados / 26 px | barra CAD bajo la cabecera (vistas Lista/Tablero/Calendario, acciones con tecla) | el sello `OMNIPAX` con marcas de esquina y la rejilla de 24 px | badges-sello con borde, KPI con etiqueta `K-01` |
 
+El skin **Counter** no viene del artboard: se agregó en v0.15 para puestos de pesaje. Su plan:
+
+- **Colores** (oscuro, su modo): paper #0F4A31 · surface #0C3F2A · ink #F4F6EF · muted #A9C7B4 · accent #F5C531 ·
+  accent-2 #9FE8C0. Claro: paper #F1EEE3 · surface #FBF9F2 · ink #16201A · accent #17633F.
+- **Tipografía**: Barlow Condensed en títulos y cifras (500–700), IBM Plex Sans 13 px en lo demás; etiquetas
+  versalitas 10.5 px .1em.
+- **Forma**: radios 5/9/14 px, divisores a trazos (la línea de corte de un recibo), teclas visibles, menú superior.
+- **Principios**: la pantalla es el mostrador y los aparatos están sobre él; el aparato conserva sus colores en
+  cualquier skin (`--lcd-*`); el papel es blanco siempre.
+- **Lo memorable**: el panel LCD de siete segmentos (`LiveReadout display="lcd"`). Todo lo demás se queda quieto:
+  sin texturas de fieltro ni degradados, el amarillo solo en la acción principal y en la luz de aviso.
+
 Lo que el artboard **no** fija y decidimos (anotado para que no parezca default): las flechas de orden siempre
 visibles (el artboard no las dibuja; la productividad las pide); el menú de encabezado y el arrastre de columnas;
 la columna «⋯» de acciones por fila; el estado vacío con acción; el skeleton de carga; «Deshacer» en el toast para

@@ -40,4 +40,45 @@ describe("LiveReadout", () => {
   test("the state is still said in words: colour is never the only cue", () => {
     expect(draw("stable", true)).toContain("data-readout-state");
   });
+  const lcd = (state: ReadoutState, value: string | null = "12.480,50") =>
+    renderToStaticMarkup(<LiveReadout display="lcd" label="Báscula 1" value={value} unit="kg" state={state} signal />);
+
+  test("the plain display draws no segments: nothing changes for who never asked for the panel", () => {
+    const html = draw("stable", true);
+    expect(html).not.toContain("data-digit");
+    expect(html).toContain('data-display="plain"');
+  });
+
+  test("the lcd display draws the figure in segments and keeps the text for tests, with every decimal", () => {
+    const html = lcd("stable");
+    expect(html).toContain('data-display="lcd"');
+    expect(html.split("data-digit").length - 1).toBe(7);
+    expect(html.split("data-separator").length - 1).toBe(2);
+    expect(html).toMatch(/data-readout-value[^>]*><span class="sr-only">12\.480,50<\/span>/);
+  });
+
+  test("the lcd display keeps the state, the light and the word of every state", () => {
+    const tones = { stable: "ok", moving: "warn", "no-signal": "bad", "out-of-range": "bad" } as const;
+    for (const [state, tone] of Object.entries(tones)) {
+      const html = lcd(state as ReadoutState);
+      expect(html).toContain(`data-state="${state}"`);
+      expect(html).toContain(`data-signal="${tone}"`);
+      expect(html).toContain("data-readout-state");
+    }
+    expect(lcd("off")).not.toContain("data-signal");
+  });
+
+  test("without a value the lcd shows dashes, never a stale figure", () => {
+    for (const state of ["no-signal", "out-of-range", "off"] as const) {
+      const html = lcd(state);
+      expect(html).not.toContain('data-digit="1"');
+      expect(html.split('data-digit="-"').length - 1).toBe(3);
+      expect(html).toContain("— — —");
+    }
+    expect(lcd("stable", null)).toContain("— — —");
+  });
+
+  test("the lcd figure shrinks to its glass instead of losing its leading digits", () => {
+    expect(lcd("stable")).toMatch(/font-size:min\([^)]*cqw\)/);
+  });
 });

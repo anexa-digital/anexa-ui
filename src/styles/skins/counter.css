@@ -1,0 +1,47 @@
+/* Counter — the desk where a scale and a receipt printer sit: deep felt green with a signal yellow, condensed
+   display type and figures, panel lights that glow; a cream receipt in light mode. */
+:root[data-skin="counter"] {
+  --font-ui: "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --font-num: "Barlow Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --font-size: 13px;
+  --radius-sm: 5px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --label-case: uppercase;
+  --label-tracking: 0.1em;
+  --label-size: 10.5px;
+  --label-weight: 600;
+  --divider-style: dashed;
+  --shadow: 0 14px 34px rgb(0 0 0 / 0.4);
+  --led-glow: 0 0 6px currentColor;
+  --ink: light-dark(#16201a, #f4f6ef);
+  --muted: light-dark(#55625a, #a9c7b4);
+  --line: light-dark(#d9d5c6, #1c6145);
+  --line-strong: light-dark(#7c8479, #5f9a7c);
+  --paper: light-dark(#f1eee3, #0f4a31);
+  --surface: light-dark(#fbf9f2, #0c3f2a);
+  --raised: light-dark(#ffffff, #13563a);
+  --field: light-dark(#ffffff, #0a3523);
+  --head: light-dark(#e9e5d6, #0a3523);
+  --row-alt: light-dark(#f6f3ea, #0d442d);
+  --row-hover: light-dark(#ecebdc, #11503a);
+  --row-active: light-dark(#e9f0c9, #3a4a12);
+  --accent: light-dark(#17633f, #f5c531);
+  --accent-soft: light-dark(#dcefe2, #3a4a12);
+  --on-accent: light-dark(#ffffff, #15181a);
+  --accent-2: light-dark(#8a5a00, #9fe8c0);
+  --ok: light-dark(#17633f, #7df0a8);
+  --ok-soft: light-dark(#dcefe2, #11563a);
+  --bad: light-dark(#b42318, #ff9d92);
+  --bad-soft: light-dark(#f9e3e0, #5a2a24);
+  --warn: light-dark(#8a5a00, #f5c531);
+  --warn-soft: light-dark(#f7ebcc, #4a4312);
+  --series-1: light-dark(#17633f, #f5c531);
+  --series-2: light-dark(#8a5a00, #9fe8c0);
+  --series-base: light-dark(#8e8a7c, #6f9c85);
+  --rise: light-dark(#17633f, #7df0a8);
+  --fall: light-dark(#b42318, #ff9d92);
+  --grid: light-dark(#e2decf, #175a3f);
+  --axis: light-dark(#a9a494, #3f7d62);
+}

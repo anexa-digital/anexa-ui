@@ -1,6 +1,6 @@
 # @anexa/ui — rules for working in this repo
 
-- **What this is**: the shared UI kit of Anexa Digital's apps (React 19 + TanStack, Tailwind 4 tokens, six skins).
+- **What this is**: the shared UI kit of Anexa Digital's apps (React 19 + TanStack, Tailwind 4 tokens, seven skins).
   Source TSX and CSS; every app compiles it with Bun from a Git tag. Public API: `src/index.ts` (and `./charts`).
 - **TanStack first**: Query, Router, Table, Form, Virtual, Store, Hotkeys. Before adding any other library, read the
   current docs at `https://tanstack.com/<lib>/latest/docs/` and the installed `node_modules/@tanstack/*/dist/*.d.ts`.

@@ -725,6 +725,7 @@ function StationPage() {
   const toast = useToast();
   const [reading, setReading] = useState(12340);
   const [state, setState] = useState<ReadoutState>("stable");
+  const [lcd, setLcd] = useState(true);
   const [failures, setFailures] = useState(0);
   const [lines, setLines] = useState<EntryLine[]>([
     { id: "1", item: "a", tare: "20", gross: "500", seal: "S-101" },
@@ -756,7 +757,10 @@ function StationPage() {
     <div className="flex h-full flex-col gap-3">
       <PageHeader title={t("pg.station")} subtitle="LiveReadout · ShortcutBar · LineEntryGrid · DocumentPreview · ConnectionStatus · DeviceStatus" />
       <div className="grid gap-3 lg:grid-cols-2">
-        <LiveReadout label="Báscula 1" value={formatNumber(reading)} unit="kg" state={state} size="xl" signal hint="La controlas tú">
+        <LiveReadout display={lcd ? "lcd" : "plain"} label="Báscula 1" value={formatNumber(reading)} unit="kg" state={state} size="xl" signal hint="La controlas tú">
+          <button type="button" className={buttonClass} aria-pressed={lcd} onClick={() => setLcd((on) => !on)}>
+            Panel LCD
+          </button>
           <button type="button" className={buttonClass} onClick={moving}>
             Mover
           </button>
@@ -798,9 +802,10 @@ function StationPage() {
       <DocumentPreview
         title="Documento de ejemplo"
         src="/frame-sample.html"
-        print="queued"
+        print={state === "moving" ? "printing" : "queued"}
         printDetail="Impresora de tiquetes"
-        className="h-64"
+        paper={lcd}
+        className="h-80"
         actions={
           <button type="button" className={buttonClass}>
             Reimprimir

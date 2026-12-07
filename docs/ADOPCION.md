@@ -43,7 +43,7 @@ paso de instalación: Bun lo usa y así no se depende del límite anónimo de la
    <script>
      (function () {
        var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-       var skins = ["cockpit", "ledger", "terminal", "studio", "blueprint", "classic"];
+       var skins = ["cockpit", "ledger", "terminal", "studio", "blueprint", "counter", "classic"];
        var dark = { cockpit: 1, terminal: 1 }, keys = { terminal: 1 };
        if (get("anexa_palette") !== null) { try { if (get("anexa_skin") === null) localStorage.setItem("anexa_skin", "classic"); localStorage.removeItem("anexa_palette"); } catch (e) {} }
        var skin = get("anexa_skin"); if (skins.indexOf(skin) < 0) skin = "cockpit"; // o el default de la empresa
@@ -108,7 +108,7 @@ paso de instalación: Bun lo usa y así no se depende del límite anónimo de la
 4. Nada de `PALETTES`/`applyPalette` ni de `theme.palette.*`; si la app sobreescribía esas claves, bórralas.
 5. Controles propios de la app con alturas fijas (`h-7`, `rounded`): pasarlos a `h-[var(--control-h)]`,
    `rounded-[var(--radius-sm)]` para que sigan a la densidad y al skin; captions con la clase `label`, cifras con `num`.
-6. `bun run typecheck && bun test && bun run build` y los e2e; revisar las pantallas en los seis skins con el menú
+6. `bun run typecheck && bun test && bun run build` y los e2e; revisar las pantallas en los siete skins con el menú
    de tema (y en 390 px).
 
 ## 6. Trabajo diario entre repositorios
@@ -189,6 +189,18 @@ Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
 - **Una lectura que se espera de lejos** (una báscula antes de capturar): `<LiveReadout signal … />` pinta el panel
   como un semáforo. Úsalo donde la persona decide con el color si ya puede actuar; en una pantalla que solo vigila
   varias lecturas a la vez, el panel neutro distrae menos.
+
+## De 0.14 a 0.15
+
+Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
+
+- **La lectura de un instrumento como panel**: `display="lcd"` en `LiveReadout`. Los atributos `data-state`,
+  `data-signal` y `data-readout-value` siguen ahí y el texto de la cifra también, así que las pruebas no cambian.
+- **Un tiquete o un recibo como hoja impresa**: `paper` en `DocumentPreview`. Si el documento es un PDF, conviene
+  pedirle al visor del navegador que no dibuje su barra (`#toolbar=0&navpanes=0&view=FitH` al final de la dirección).
+- **El skin `counter`**: agregar `"counter"` a la lista `skins` del script de `index.html` (paso 3 de esta guía); sin
+  eso, el skin elegido no se aplica antes del primer pintado. Para que sea el de la app:
+  `appDefaults({ skin: "counter" })`.
 
 ## De 0.13 a 0.14
 

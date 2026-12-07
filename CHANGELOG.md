@@ -1,5 +1,29 @@
 # Cambios
 
+## v0.15.0 — 2026-12-07
+
+Un panel de instrumento para la lectura, una hoja de papel para el documento y un skin de mostrador. Nada cambia en
+lo existente: las dos piezas se piden con una propiedad y el skin se elige como los demás (`docs/ADOPCION.md` §De
+0.14 a 0.15).
+
+- **`LiveReadout` con `display="lcd"`**: dibuja la lectura como el panel de un instrumento, con bisel oscuro,
+  cristal y cifras de siete segmentos (los segmentos apagados se ven tenues detrás). Conserva la etiqueta, el
+  estado en palabra y luz, `signal` (ahora tiñe el cristal), los atributos `data-state`, `data-signal` y
+  `data-readout-value` (con el texto de la cifra) y lo que oye un lector de pantalla. Una cifra larga se encoge
+  entera hasta caber en el cristal: nunca pierde sus primeros dígitos. `hint` y los botones quedan bajo el panel. El
+  panel conserva sus colores en todos los skins y modos (tokens `--lcd-*`), como un aparato sobre la mesa. Por
+  defecto sigue `display="plain"`.
+- **`SegmentDigits`**: las cifras de siete segmentos solas, para otro contador o medidor. Recibe el texto ya
+  formateado y lo pinta carácter por carácter (dígitos, signo, punto y coma), sin redondear ni recortar; es un SVG,
+  sin tipografía nueva. Solo, es una imagen nombrada por su valor.
+- **`DocumentPreview` con `paper`**: muestra el documento como una hoja que sale de la ranura de una impresora
+  sobre la mesa, con el borde que deja el corte. Mientras `print="printing"` la hoja entra con un movimiento corto
+  (ninguno con `prefers-reduced-motion`).
+- **Skin `counter`**: el mostrador donde están la báscula y la impresora. Verde profundo con amarillo de señal,
+  títulos y cifras en Barlow Condensed (OFL, autoalojada), luces que brillan y teclas visibles; en modo claro, papel
+  crema con verde. `theme.test.ts` comprueba su contraste en ambos modos.
+- El playground los tiene en «Puesto de trabajo» (botón «Panel LCD»).
+
 ## v0.14.0 — 2026-12-04
 
 Una gráfica para lo que cambia con los días. Nada cambia en lo existente (`docs/ADOPCION.md` §De 0.13 a 0.14).

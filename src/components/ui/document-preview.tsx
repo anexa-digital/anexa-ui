@@ -33,6 +33,7 @@ export function DocumentPreview({
   print,
   printDetail,
   actions,
+  paper = false,
   className = "",
 }: {
   title: string;
@@ -43,6 +44,11 @@ export function DocumentPreview({
   printDetail?: ReactNode;
   /** Buttons for the document: print again, open in a tab. */
   actions?: ReactNode;
+  /**
+   * Shows the document as a sheet coming out of a printer onto a desk, for a ticket or a receipt someone is about
+   * to hand over. Without it the document fills the frame.
+   */
+  paper?: boolean;
   className?: string;
 }) {
   return (
@@ -53,8 +59,20 @@ export function DocumentPreview({
         {printDetail && <span className="text-xs text-[var(--muted)]">{printDetail}</span>}
         {actions}
       </header>
-      {/* Paper is white in every skin: the frame keeps its own ground. */}
-      <iframe title={title} src={src} className="min-h-0 w-full flex-1 bg-white" />
+      {paper ? (
+        <div className="doc-desk flex min-h-0 flex-1 flex-col px-4 pt-3 sm:px-8">
+          <div aria-hidden className="doc-slot relative z-10 -mx-2 shrink-0" />
+          {/* The sheet starts under the slot; it moves only while the printer works on it. */}
+          <div className="-mt-1 flex min-h-0 flex-1 flex-col overflow-hidden pb-3">
+            <div className={`doc-sheet flex min-h-0 flex-1 flex-col ${print === "printing" ? "paper-feed" : ""}`}>
+              <iframe title={title} src={src} className="min-h-0 w-full flex-1 bg-white" />
+            </div>
+          </div>
+        </div>
+      ) : (
+        // Paper is white in every skin: the frame keeps its own ground.
+        <iframe title={title} src={src} className="min-h-0 w-full flex-1 bg-white" />
+      )}
     </section>
   );
 }

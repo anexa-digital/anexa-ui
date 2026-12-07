@@ -9,7 +9,7 @@
       // the skin's own mode for whoever never chose one. Apps copy this block into their index.html (docs/ADOPCION.md).
       (function () {
         var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-        var skins = ["cockpit", "ledger", "terminal", "studio", "blueprint", "classic"];
+        var skins = ["cockpit", "ledger", "terminal", "studio", "blueprint", "counter", "classic"];
         var dark = { cockpit: 1, terminal: 1 };
         var keys = { terminal: 1 };
         if (get("anexa_palette") !== null) { try { if (get("anexa_skin") === null) localStorage.setItem("anexa_skin", "classic"); localStorage.removeItem("anexa_palette"); } catch (e) {} }

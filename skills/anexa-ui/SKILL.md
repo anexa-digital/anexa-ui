@@ -31,7 +31,7 @@ Read `references/process.md` before designing anything new. Then the reference t
 | Reviewing a built screen, screenshots against the design | `references/critique.md`, `references/screenshots.md` |
 | Accessibility of a new component | `references/a11y.md` |
 | The final pass before shipping | `references/checklist.md` |
-| The six skins, tokens and what the design fixes | `docs/DISENO.md` in the kit repo |
+| The seven skins, tokens and what the design fixes | `docs/DISENO.md` in the kit repo |
 
 ## The ten rules
 

@@ -8,7 +8,7 @@ import { installFonts } from "../styles/fonts";
 export const MODES = ["dark", "light", "system"] as const;
 export type Mode = (typeof MODES)[number];
 
-export const SKINS = ["cockpit", "ledger", "terminal", "studio", "blueprint", "classic"] as const;
+export const SKINS = ["cockpit", "ledger", "terminal", "studio", "blueprint", "counter", "classic"] as const;
 export type Skin = (typeof SKINS)[number];
 
 export const DENSITIES = ["compact", "comfortable"] as const;
@@ -21,11 +21,11 @@ export const DEFAULT_SKIN: Skin = "cockpit";
 export const DEFAULT_DENSITY: Density = "compact";
 
 /** The mode a skin was drawn for: what a browser that never chose a mode sees. */
-export const SKIN_MODE: Record<Skin, Exclude<Mode, "system">> = { cockpit: "dark", terminal: "dark", ledger: "light", studio: "light", blueprint: "light", classic: "light" };
+export const SKIN_MODE: Record<Skin, Exclude<Mode, "system">> = { cockpit: "dark", terminal: "dark", ledger: "light", studio: "light", blueprint: "light", counter: "dark", classic: "light" };
 /** The chrome a skin proposes; AppShell takes it unless the app says otherwise. */
-export const SKIN_LAYOUT: Record<Skin, Layout> = { cockpit: "rail", studio: "sidebar", ledger: "top", terminal: "top", blueprint: "top", classic: "top" };
+export const SKIN_LAYOUT: Record<Skin, Layout> = { cockpit: "rail", studio: "sidebar", ledger: "top", terminal: "top", blueprint: "top", counter: "top", classic: "top" };
 /** Whether a skin shows the key of every action by default. */
-export const SKIN_KEYS: Record<Skin, boolean> = { cockpit: false, ledger: false, terminal: true, studio: false, blueprint: false, classic: false };
+export const SKIN_KEYS: Record<Skin, boolean> = { cockpit: false, ledger: false, terminal: true, studio: false, blueprint: false, counter: true, classic: false };
 
 export const MODE_KEY = "anexa_theme";
 export const SKIN_KEY = "anexa_skin";

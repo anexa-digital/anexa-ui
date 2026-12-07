@@ -9,5 +9,6 @@ SIL Open Font License 1.1 (https://openfontlicense.org):
 - IBM Plex Mono, IBM Plex Sans — © IBM Corp. (https://github.com/IBM/plex)
 - Manrope — © The Manrope Project Authors (https://github.com/sharanda/manrope)
 - Space Grotesk — © Florian Karsten (https://github.com/floriankarsten/space-grotesk)
+- Barlow Condensed — © The Barlow Project Authors (https://github.com/jpt/barlow)
 
 The OFL permits bundling and redistribution with software; the fonts themselves are not sold.
