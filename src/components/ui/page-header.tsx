@@ -17,7 +17,7 @@ export function PageHeader({ parent, back, title, subtitle, actions, children, c
     <div className={`flex flex-col gap-2 ${className}`}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         {previous ? (
-          <Link to={previous.to as never} params={previous.params as never} search={previous.search as never} className="flex items-center gap-1 text-[var(--muted)] hover:text-[var(--ink)] hover:underline">
+          <Link to={previous.to as never} params={previous.params as never} search={previous.search as never} className="flex items-center gap-1 text-[var(--muted)] hover:text-[var(--ink)] hover:underline pointer-coarse:min-h-[var(--control-h-sm)]">
             <Icon name="arrowLeft" className="h-4 w-4" />
             {previous.label}
           </Link>

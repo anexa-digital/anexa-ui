@@ -1,5 +1,10 @@
 # Cambios
 
+## v0.16.1 — 2026-12-18
+
+- El enlace «volver» de `PageHeader` toma la altura de un control bajo el dedo (medía 19 px). Lo encontró la
+  prueba de tableta de una app adoptante. Con mouse nada cambia.
+
 ## v0.16.0 — 2026-12-18
 
 Lo que faltaba para usar una app con el dedo en una tableta. Todo va detrás de `pointer: coarse`: con mouse nada
