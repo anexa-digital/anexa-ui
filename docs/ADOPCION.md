@@ -190,6 +190,16 @@ Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
   como un semáforo. Úsalo donde la persona decide con el color si ya puede actuar; en una pantalla que solo vigila
   varias lecturas a la vez, el panel neutro distrae menos.
 
+## De 0.15 a 0.16
+
+Solo subir la versión. Los ajustes para el dedo se activan solos con `pointer: coarse` y no cambian nada con mouse.
+Conviene revisar tres cosas en la app:
+
+- Una grilla con `onOpen` abre la fila al primer toque en una tableta: si una celda trae un control propio, debe
+  ser un `button`, un `a` o un campo para que el toque sea suyo.
+- Un texto que diga «pulsa Enter» junto a un `LineEntryGrid` sobra en tableta: ya hay botón «Agregar línea».
+- La variante `pointer-coarse:` de Tailwind 4 sirve para lo propio de la app (un texto pequeño, un ancho fijo).
+
 ## De 0.14 a 0.15
 
 Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:

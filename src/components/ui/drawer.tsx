@@ -123,7 +123,7 @@ export function Drawer({
               else return;
               event.preventDefault();
             }}
-            className="absolute top-0 -left-1.5 z-10 h-full w-3 cursor-col-resize select-none hover:bg-[var(--accent-soft)] focus-visible:bg-[var(--accent-soft)]"
+            className="absolute top-0 -left-1.5 z-10 h-full w-3 cursor-col-resize pointer-coarse:-left-3 pointer-coarse:w-6 select-none hover:bg-[var(--accent-soft)] focus-visible:bg-[var(--accent-soft)]"
           />
         )}
         <header className="flex items-center gap-2 border-b border-[var(--line)] px-3 py-2">

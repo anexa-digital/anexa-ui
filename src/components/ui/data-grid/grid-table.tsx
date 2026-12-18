@@ -4,7 +4,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent } from "react";
 
 import { t } from "../../../i18n";
-import { NARROW, useMediaQuery } from "../../../lib/media";
+import { COARSE, NARROW, useMediaQuery } from "../../../lib/media";
 import { toHotkey } from "../../../lib/shortcuts";
 import { useTokenPx } from "../../../lib/tokens";
 import { iconButtonClass } from "../../controls";
@@ -22,6 +22,9 @@ const VIRTUAL_FROM = 80;
 const SPECIAL = new Set([SELECT_COLUMN, ACTIONS_COLUMN]);
 
 export type RowActions<T> = (row: T) => MenuItem[];
+
+/** A tap on a control inside the row (its box, a link, its menu) is that control's, not the row's. */
+const OWN_TAP = "a, button, input, select, textarea, label, [role='menu']";
 
 /** The rows as cards: the selection box, the first column as the title and the next ones as label and value. */
 function GridCards<T>({ table, onOpen, onRowClick, isActive, rowActions }: { table: Table<T>; onOpen?: (row: T) => void; onRowClick?: (row: T) => void; isActive?: (row: T) => boolean; rowActions?: RowActions<T> }) {
@@ -164,6 +167,8 @@ export function GridTable<T>({
   const box = useRef<HTMLDivElement>(null);
   // On a phone a grid shows cards instead of a table (V1 did the same): nothing to scroll sideways.
   const narrow = useMediaQuery(NARROW);
+  // Under a finger there is no double click: one tap opens the record, as a card already does on a phone.
+  const tapOpens = useMediaQuery(COARSE) && Boolean(onOpen) && !onRowClick;
   const rows = table.getRowModel().rows;
   const height = useTokenPx(density === "compact" ? "--row-h" : "--row-h-lg", ROW_FALLBACK[density]);
   const virtual = rows.length > VIRTUAL_FROM && (Boolean(maxHeight) || Boolean(fill));
@@ -336,11 +341,19 @@ export function GridTable<T>({
                 tabIndex={index === focused ? 0 : -1}
                 onFocus={(event) => event.target === event.currentTarget && setFocused(index)}
                 aria-selected={isActive || row.getCanSelect() ? active : undefined}
-                onClick={onRowClick ? () => onRowClick(row.original) : undefined}
-                onDoubleClick={onOpen ? () => onOpen(row.original) : undefined}
+                onClick={
+                  onRowClick
+                    ? () => onRowClick(row.original)
+                    : tapOpens
+                      ? (event) => {
+                          if (!(event.target as Element).closest(OWN_TAP)) onOpen?.(row.original);
+                        }
+                      : undefined
+                }
+                onDoubleClick={onOpen && !tapOpens ? () => onOpen(row.original) : undefined}
                 onKeyDown={(event) => keyDown(event, row, index)}
                 ref={virtual && wraps ? virtualizer.measureElement : undefined}
-                className={`group outline-none ${onRowClick ? "cursor-pointer" : ""} ${active ? "bg-[var(--row-active)] [&>td:first-child]:shadow-[inset_2px_0_0_var(--accent)]" : striped ? "bg-[var(--row-alt)]" : ""} hover:bg-[var(--row-hover)] focus-visible:shadow-[inset_2px_0_0_var(--accent)] ${rowClass?.(row.original) ?? ""}`}
+                className={`group outline-none ${onRowClick || tapOpens ? "cursor-pointer" : ""} ${active ? "bg-[var(--row-active)] [&>td:first-child]:shadow-[inset_2px_0_0_var(--accent)]" : striped ? "bg-[var(--row-alt)]" : ""} hover:bg-[var(--row-hover)] focus-visible:shadow-[inset_2px_0_0_var(--accent)] ${rowClass?.(row.original) ?? ""}`}
                 style={{ height }}
               >
                 {row.getVisibleCells().map((cell) => (

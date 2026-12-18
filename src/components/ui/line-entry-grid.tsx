@@ -2,7 +2,7 @@ import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import { t } from "../../i18n";
 import { nextCell, type Move } from "../../lib/cell-nav";
-import { iconButtonClass } from "../controls";
+import { buttonClass, iconButtonClass } from "../controls";
 import { Icon } from "./icons";
 import { cellClass, headClass, tableClass } from "./layout";
 
@@ -252,6 +252,12 @@ export function LineEntryGrid<Row>({
           </tbody>
         </table>
       </div>
+      {draft && !readOnly && (
+        // Without a keyboard there is no Enter to close the draft: under a finger the same step is a button.
+        <button type="button" onClick={draft.onSubmit} disabled={draft.disabled} className={`${buttonClass} hidden self-start pointer-coarse:block`}>
+          {t("entry.addLine")}
+        </button>
+      )}
       {draft?.status && !readOnly && (
         <p role="status" className="text-xs text-[var(--muted)]">
           {draft.status}

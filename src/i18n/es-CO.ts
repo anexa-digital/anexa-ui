@@ -332,6 +332,7 @@ export const esCO = {
   "device.off": "Sin configurar",
   "entry.empty": "Aún no hay líneas.",
   "entry.newLine": "Línea nueva",
+  "entry.addLine": "Agregar línea",
   "entry.removeLine": "Quitar la línea {line}",
   "print.queued": "En cola",
   "print.printing": "Imprimiendo",

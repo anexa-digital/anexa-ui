@@ -4,8 +4,9 @@ import { errorMessage } from "../../lib/errors";
 
 // Building blocks every screen shares: panels, captioned fields and tables. One place, one look; the .data-table
 // rules of index.css give every table its header, stripes and hover.
-export const cellClass = "px-2.5 py-1.5";
-export const headClass = "label px-2.5 py-1.5 whitespace-nowrap";
+// Under a finger a row is a tap target, so it gets the air the grids take from --row-h.
+export const cellClass = "px-2.5 py-1.5 pointer-coarse:py-2.5";
+export const headClass = "label px-2.5 py-1.5 pointer-coarse:py-2.5 whitespace-nowrap";
 export const tableClass = "data-table";
 
 export function Panel({ title, children, actions }: { title?: string; children: ReactNode; actions?: ReactNode }) {

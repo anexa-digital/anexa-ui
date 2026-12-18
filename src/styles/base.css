@@ -117,6 +117,17 @@
   }
 }
 
+/* A box or a radio under a finger: big enough to hit whatever class sized it for a mouse (unlayered on purpose,
+   so it wins over the h-3.5 / h-4 utilities of each use). */
+@media (pointer: coarse) {
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1.375rem;
+    height: 1.375rem;
+    flex-shrink: 0;
+  }
+}
+
 :root[data-theme="light"] {
   color-scheme: light;
   --hover-brightness: 0.96;

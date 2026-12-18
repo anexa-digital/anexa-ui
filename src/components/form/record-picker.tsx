@@ -198,11 +198,11 @@ export function RecordPicker<T extends RecordOption = RecordOption>({ id: givenI
         />
         {chosen && link && !open && <RecordLink {...link} code="" label="" icon className="shrink-0" title={t("ui.open")} />}
         {chosen && !disabled && (
-          <button type="button" tabIndex={-1} onClick={clear} aria-label={t("ui.clear")} className={`${iconButtonClass} h-5 w-5`}>
+          <button type="button" tabIndex={-1} onClick={clear} aria-label={t("ui.clear")} className={`${iconButtonClass} h-5 w-5 pointer-coarse:h-[var(--control-h-sm)] pointer-coarse:w-[var(--control-h-sm)]`}>
             <Icon name="close" className="h-3.5 w-3.5" />
           </button>
         )}
-        <button type="button" tabIndex={-1} disabled={disabled} aria-label={t("ui.pickOne")} onClick={() => (open ? close() : (setOpen(true), input.current?.focus()))} className={`${iconButtonClass} h-5 w-5`}>
+        <button type="button" tabIndex={-1} disabled={disabled} aria-label={t("ui.pickOne")} onClick={() => (open ? close() : (setOpen(true), input.current?.focus()))} className={`${iconButtonClass} h-5 w-5 pointer-coarse:h-[var(--control-h-sm)] pointer-coarse:w-[var(--control-h-sm)]`}>
           <Icon name="chevronDown" className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
       </div>

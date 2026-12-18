@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+
+import { COARSE, useMediaQuery } from "../../lib/media";
 import { useShortcut, Kbd } from "../shortcuts";
 import type { Tone } from "./badge";
 
@@ -11,7 +14,7 @@ export type BarAction = {
   label: string;
   run: () => void;
   disabled?: boolean;
-  /** Why it is disabled, shown as the button's title. */
+  /** Why it is disabled: the button's title, and under a finger the line a tap on it shows. */
   reason?: string;
   /** `info` marks the next step of the flow; `bad` a destructive one. */
   tone?: Extract<Tone, "neutral" | "info" | "bad">;
@@ -25,8 +28,10 @@ const TONE: Record<NonNullable<BarAction["tone"]>, string> = {
   bad: "border-[var(--line-strong)] bg-[var(--raised)] text-[var(--bad)]",
 };
 
-function BarButton({ action, group }: { action: BarAction; group: string }) {
+function BarButton({ action, group, explain }: { action: BarAction; group: string; explain?: (reason: string) => void }) {
   const enabled = !action.disabled;
+  // A disabled button swallows the tap, and a finger has no hover to read the title: it stays tappable to say why.
+  const tellsWhy = !enabled && Boolean(action.reason) && Boolean(explain);
   useShortcut(
     action.keys,
     (event) => {
@@ -39,10 +44,11 @@ function BarButton({ action, group }: { action: BarAction; group: string }) {
   return (
     <button
       type="button"
-      onClick={action.run}
-      disabled={!enabled}
+      onClick={enabled ? action.run : () => explain?.(action.reason ?? "")}
+      disabled={!enabled && !tellsWhy}
+      aria-disabled={tellsWhy || undefined}
       title={!enabled ? action.reason : undefined}
-      className={`flex h-[var(--control-h)] shrink-0 items-center gap-2 rounded-[var(--radius-sm)] border px-2 font-medium disabled:opacity-45 ${TONE[action.tone ?? "neutral"]}`}
+      className={`flex h-[var(--control-h)] shrink-0 items-center gap-2 rounded-[var(--radius-sm)] border px-2 font-medium disabled:opacity-45 aria-disabled:opacity-45 ${TONE[action.tone ?? "neutral"]}`}
     >
       <span aria-hidden className="contents">
         <Kbd keys={action.keys} />
@@ -57,10 +63,23 @@ function BarButton({ action, group }: { action: BarAction; group: string }) {
  * dialog that opens over the screen suspends them like any other.
  */
 export function ShortcutBar({ actions, label, group = "actions", className = "" }: { actions: BarAction[]; label: string; group?: string; className?: string }) {
+  const coarse = useMediaQuery(COARSE);
+  const [why, setWhy] = useState<string | null>(null);
+  useEffect(() => {
+    if (why === null) return;
+    const timer = setTimeout(() => setWhy(null), 5000);
+    return () => clearTimeout(timer);
+  }, [why]);
   return (
-    <div role="toolbar" aria-label={label} className={`flex items-center gap-2 overflow-x-auto border-t border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 print:hidden ${className}`}>
+    // Under a finger the bar wraps instead of scrolling sideways: an action off screen is an action nobody finds.
+    <div role="toolbar" aria-label={label} className={`flex items-center gap-2 overflow-x-auto border-t border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 pointer-coarse:flex-wrap print:hidden ${className}`}>
+      {coarse && why !== null && (
+        <p role="status" className="w-full text-[var(--muted)]">
+          {why}
+        </p>
+      )}
       {actions.map((action) => (
-        <BarButton key={action.keys} action={action} group={group} />
+        <BarButton key={action.keys} action={action} group={group} explain={coarse ? setWhy : undefined} />
       ))}
     </div>
   );

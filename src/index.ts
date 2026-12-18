@@ -57,7 +57,7 @@ export { ApiError, getJson, postForFile, postForm, request, type Fetcher, type L
 export { detailParams, errorMessage, registerErrorMessages } from "./lib/errors";
 export { addDays, civilDate, formatDate, formatDateShort, formatDateTime, formatDecimal, formatMoney, formatNumber, formatPercent, formatRelative, formatTime, formatValue, parseDateInput, todayIso } from "./lib/format";
 export { DATE_FORMATS, DEFAULT_PREFERENCES, currentPreferences, isTimeZone, preferencesStore, setPreferences, usePreferences, type DateFormat, type Preferences } from "./lib/preferences";
-export { NARROW, useMediaQuery } from "./lib/media";
+export { COARSE, NARROW, useMediaQuery } from "./lib/media";
 export { listReturnSearch, rememberListSearch, safeNext, validateLoginSearch } from "./lib/return-to";
 export { DEFAULT_DENSITY, DEFAULT_SKIN, DENSITIES, LAYOUTS, MODES, SKINS, SKIN_LAYOUT, SKIN_MODE, SKIN_KEYS, appDefaults, applyDensity, applyMode, applyShowKeys, applySkin, applyStoredTheme, currentDensity, currentMode, currentShowKeys, currentSkin, migrateLegacyPalette, previewSkin, type Density, type Layout, type Mode, type Skin, type ThemeDefaults } from "./lib/theme";
 export { subscribe as subscribeTheme, tokenPx, useHtmlAttribute, useTokenPx } from "./lib/tokens";

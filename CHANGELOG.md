@@ -1,5 +1,24 @@
 # Cambios
 
+## v0.16.0 — 2026-12-18
+
+Lo que faltaba para usar una app con el dedo en una tableta. Todo va detrás de `pointer: coarse`: con mouse nada
+cambia, y la app no tiene que hacer nada más que subir la versión (`docs/ADOPCION.md` §De 0.15 a 0.16).
+
+- **Un toque abre la fila** (`DataGrid`, `ServerGrid`): con el dedo no hay doble clic, así que `onOpen` responde al
+  primer toque, como ya hacían las tarjetas en un teléfono. Tocar la casilla, un enlace o el menú de la fila sigue
+  siendo de ese control. Con mouse sigue el doble clic.
+- **`LineEntryGrid` tiene «Agregar línea»** bajo la grilla: hace lo mismo que Enter en el último campo del
+  borrador, para quien no tiene teclado.
+- **`ShortcutBar` dice por qué**: un botón deshabilitado con `reason` se puede tocar y muestra el motivo sobre la
+  barra unos segundos (antes solo estaba en el `title`, que un dedo no ve). La barra además pasa a varias filas en
+  vez de desplazarse de lado.
+- **Casillas y radios de 22 px**, las del kit y las que la app escriba a mano.
+- Los botones del selector de registros (limpiar, abrir) toman la altura de control; el asa del panel lateral se
+  ensancha; las celdas de `Table` y `LineEntryGrid` (`cellClass`, `headClass`) ganan aire.
+- En pantalla angosta los avisos (`toast`) quedan sobre la barra inferior, no encima.
+- `COARSE` en `lib/media` para `useMediaQuery`.
+
 ## v0.15.0 — 2026-12-07
 
 Un panel de instrumento para la lectura, una hoja de papel para el documento y un skin de mostrador. Nada cambia en
