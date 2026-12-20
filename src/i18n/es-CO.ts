@@ -339,6 +339,18 @@ export const esCO = {
   "print.printed": "Impreso",
   "print.failed": "No se imprimió",
   "print.none": "Sin imprimir",
+  "help.title": "Ayuda",
+  "help.commandKeywords": "manual instrucciones documentación soporte",
+  "help.question": "¿Qué necesitas hacer?",
+  "help.placeholder": "Escribe una pregunta…",
+  "help.searching": "Buscando en el manual…",
+  "help.unavailable": "No se pudo cargar la ayuda. Comprueba que el manual esté disponible.",
+  "help.degraded": "La búsqueda inteligente no está disponible. Se buscó por texto.",
+  "help.noMatch": "No encontré una sección relacionada. Prueba otras palabras o abre el manual.",
+  "help.found": "Secciones encontradas: {count}",
+  "help.suggested": "Ayuda de esta pantalla",
+  "help.results": "Secciones del manual",
+  "help.manual": "Ver manual completo",
 } as const;
 
 export type KitMessageKey = keyof typeof esCO;

@@ -5,6 +5,8 @@ import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import { Histogram, Sparkline, StackedLights, TimeSeries } from "../src/charts";
+import { SmartHelpDrawer, SmartHelpProvider, SmartHelpTrigger } from "../src/smart-help";
+import { playgroundHelp } from "./smart-help-catalog";
 import {
   ActionBar,
   AppShell,
@@ -962,12 +964,15 @@ function CasesPage() {
 
 const root = createRootRoute({
   component: () => (
+    <SmartHelpProvider catalog={playgroundHelp} context={{ moduleId: "playground" }}>
     <AppShell
       name={t("app.name")}
       sections={sections}
+      sidePanel={<SmartHelpDrawer />}
       commands={[{ id: "new-quotation", label: "Nueva cotización", keys: "n", icon: "quotes", run: () => undefined }]}
       right={
         <>
+          <SmartHelpTrigger />
           <span className="hidden text-[var(--muted)] md:inline">
             Empresa: <span className="text-[var(--ink)]">Cartonera Demo</span>
           </span>
@@ -983,6 +988,7 @@ const root = createRootRoute({
     >
       <Outlet />
     </AppShell>
+    </SmartHelpProvider>
   ),
 });
 const routes = [

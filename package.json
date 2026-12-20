@@ -12,7 +12,9 @@
     ".": "./src/index.ts",
     "./charts": "./src/charts.ts",
     "./styles.css": "./src/styles/index.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./smart-help": "./src/smart-help.ts",
+    "./smart-help/core": "./src/smart-help-core.ts"
   },
   "files": [
     "src",

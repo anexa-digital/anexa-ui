@@ -222,3 +222,7 @@ Nada rompe: basta subir el tag. Lo que una app puede cambiar al adoptar:
 - **Una cifra por día, semana o mes** (un tablero): `TimeSeries` de `@anexa/ui/charts`. La app entrega cada momento
   del período, también los que no tienen dato (`null`), y el texto de cada cifra ya formateado con su unidad. Para la
   tendencia dentro de una tarjeta o una celda sigue siendo `Sparkline`; para el indicador, `KpiCard`.
+
+## Ayuda contextual (SmartHelp)
+
+La ayuda es opt-in y no entra en el import raíz. Ver [la guía de SmartHelp](smart-help/ADOPCION.md) y [su skill de adopción](../skills/anexa-smart-help/SKILL.md). La primera entrega incluye búsqueda léxica y enlaces a un manual local; la IA semántica todavía no está implementada.

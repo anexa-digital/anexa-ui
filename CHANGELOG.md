@@ -1,5 +1,10 @@
 # Cambios
 
+## Sin publicar — SmartHelp
+
+- Módulo opt-in de ayuda contextual: catálogo local, búsqueda textual, panel lateral y resultados enlazados al manual, con contrato para un adaptador semántico futuro.
+- Slot opcional `AppShell.sidePanel`, demo y guía para aplicaciones y agentes. La inferencia semántica sigue pendiente de validación.
+
 ## v0.16.1 — 2026-12-18
 
 - El enlace «volver» de `PageHeader` toma la altura de un control bajo el dedo (medía 19 px). Lo encontró la

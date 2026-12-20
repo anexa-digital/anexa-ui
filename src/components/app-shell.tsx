@@ -44,6 +44,7 @@ export function AppShell({
   sections = [],
   right,
   footer,
+  sidePanel,
   commands,
   layout,
   children,
@@ -57,6 +58,8 @@ export function AppShell({
   sections?: NavSection[];
   right?: ReactNode;
   footer?: ReactNode;
+  /** Optional non-modal panel beside the page (for example SmartHelp). No layout change when omitted. */
+  sidePanel?: ReactNode;
   /** Commands of the app for the palette (the screens come from `sections`). */
   commands?: Command[];
   /** The chrome: the top menu bar, a rail of icons or a sidebar. Without it, the skin decides. */
@@ -75,7 +78,13 @@ export function AppShell({
   // On a desktop the frame is the viewport: the header, the menu and the status bar stay put and only the page
   // scrolls (so a grid that fills the page keeps its pager in sight). On a phone the document scrolls, as the
   // browser's chrome expects.
-  const page = <main className={`flex-1 p-4 print:p-0 ${narrow ? (side ? "pb-20" : "") : "min-h-0 overflow-auto print:overflow-visible"}`}>{children ?? <Outlet />}</main>;
+  const page = <main className={`flex-1 p-4 print:p-0 ${sidePanel === undefined ? "" : "min-w-0"} ${narrow ? (side ? "pb-20" : "") : "min-h-0 overflow-auto print:overflow-visible"}`}>{children ?? <Outlet />}</main>;
+  const content = sidePanel === undefined ? page : (
+    <div className={`flex min-w-0 flex-1 ${narrow ? "flex-col" : "min-h-0 gap-[var(--gap)]"}`}>
+      {page}
+      {sidePanel}
+    </div>
+  );
   const frame = narrow ? "min-h-screen" : "h-screen print:h-auto";
   const tools = (
     <>
@@ -107,7 +116,7 @@ export function AppShell({
                   <Breadcrumbs className="min-w-0 flex-1" />
                   <div className="ml-auto flex min-w-0 shrink-0 items-center gap-3 whitespace-nowrap">{tools}</div>
                 </header>
-                {page}
+                {content}
                 {footer}
               </div>
             </div>
@@ -118,7 +127,7 @@ export function AppShell({
                 {!side && menu}
                 <div className="ml-auto flex shrink-0 items-center gap-3 whitespace-nowrap">{tools}</div>
               </header>
-              {page}
+              {content}
               {footer}
               {side && menu}
             </div>

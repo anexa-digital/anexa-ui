@@ -95,6 +95,7 @@ const sections: NavSection[] = [
 - **Grillas.** `DataGrid` (filas en memoria) y `ServerGrid` (el servidor ordena y pagina; filtros desde
   `GET /v1/lists/{name}`, exportación Excel por `POST /v1/lists/xlsx`); `/` enfoca la búsqueda, flechas y ⏎ en las filas.
 - **Gráficas.** `import { ... } from "@anexa/ui/charts"`.
+- **SmartHelp (rama de desarrollo).** Ayuda opcional, búsqueda textual y enlaces al manual de la app: `@anexa/ui/smart-help`. Guía de [adopción y alcance](docs/smart-help/ADOPCION.md); [skill para agentes](skills/anexa-smart-help/SKILL.md). El motor semántico aún no está implementado.
 
 ## Método
 
