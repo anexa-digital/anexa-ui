@@ -26,6 +26,8 @@ Scope: all Anexa apps. The canonical module lives in the existing `anexa-digital
 
 ## Extending the kit
 
+Read the [complete technical specification](../../docs/smart-help/Anexa_SmartHelp_Especificacion_Tecnica_Codex.md) before implementing pending stages. It is the target design, not a claim that those stages are implemented; use current source and the adoption guide for the existing API.
+
 Keep changes inside the existing feature branch or another reviewed feature branch; no merge or tag without authorization. Follow the pending stages in docs/smart-help/ADOPCION.md. Semantic search must use a local CPU Web Worker, no third-party requests during operation, lazy model allocation and strict failure handling. Its adapter may return eligible catalog IDs only, never invented instructions, links or commands. Keep all heavyweight imports outside the root and lexical dependency graphs; confirm with actual Bun builds. Add reproducible unit tests plus real browser evidence. Never claim a simulated search or unexecuted benchmark is a working model.
 
 If a required integration is absent, report the gap and extend the shared kit rather than copying components into the consumer.

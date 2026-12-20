@@ -106,6 +106,8 @@ En cada aplicación consumidora comprobar también que la operación habitual si
 
 ## Próxima etapa (no implementada)
 
+Leer la [especificación técnica completa](Anexa_SmartHelp_Especificacion_Tecnica_Codex.md) antes de continuar. Es el diseño objetivo: esta guía y el código de la rama describen lo que ya existe; validar las diferencias y adaptar los contratos pendientes sin recrear los componentes.
+
 1. Spike Bun + Transformers.js + ONNX Runtime Web, E5 multilingüe pequeño q8, WASM CPU 1 hilo, Worker dedicado, HTTP LAN no seguro y sin SharedArrayBuffer obligatorio.
 2. Indexador Markdown durante build, artefactos estáticos versionados (catálogo, índice léxico, vectores normalizados, mapa IDs, manual, Worker, tokenizer, WASM y modelo verificados). Prefijos E5 `query: ` / `passage: `; mismo encoder en build y runtime. Pin de commit, sha256, licencia y runtime; nada de pesos pesados en Git.
 3. Integrar el adaptador semántico con búsqueda progresiva, abstención calibrada, cancelación efectiva mediante terminate, TTL y fallback.
